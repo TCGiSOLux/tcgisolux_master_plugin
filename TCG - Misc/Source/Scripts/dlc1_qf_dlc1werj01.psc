@@ -78,14 +78,12 @@ Quest __temp = self as Quest
 WEScript kmyQuest = __temp as WEScript
 ;END AUTOCAST
 ;BEGIN CODE
-; debug.trace(self + "stage 255, calling ReArmTrigger() on trigger" + Alias_Trigger.GetReference())
-(Alias_Trigger.GetReference() as WETriggerScript).ReArmTrigger()
-
 alias_LalaineCatia.GetReference().MoveToMyEditorLocation()
 alias_AssumanuAshishpalirdan.GetReference().MoveToMyEditorLocation()
-
 Alias_SarthisIdren.GetReference().Delete()
 Alias_OriniDral.GetReference().Delete()
+(Alias_Trigger.GetReference() as WETriggerScript).ReArmTrigger()
+stop()
 ;END CODE
 EndFunction
 ;END FRAGMENT
@@ -107,10 +105,11 @@ EndFunction
 ;BEGIN FRAGMENT Fragment_7
 Function Fragment_7()
 ;BEGIN CODE
+
 if Alias_OriniDral.GetActorReference().IsDead() && Alias_SarthisIdren.GetActorReference().IsDead()
 alias_LalaineCatia.GetActorReference().EvaluatePackage()
 alias_AssumanuAshishpalirdan.GetActorReference().EvaluatePackage()
-Stop()
+SetStage(255)
 endif
 
 ;END CODE

@@ -7,6 +7,7 @@ ReferenceAlias Property Bandit2  Auto
 
 Event OnCombatStateChanged(Actor akTarget, int aeCombatState)
 	if aeCombatState > 0
+		GetOwningQuest().Stop()
 		(GetOwningQuest() as WEScript).makeAliasAggressiveAndAttackPlayer(BanditVictim)
 		(GetOwningQuest() as WEScript).makeAliasAggressiveAndAttackPlayer(Boss)
 		(GetOwningQuest() as WEScript).makeAliasAggressiveAndAttackPlayer(Bandit1)

@@ -168,10 +168,11 @@ if (PointerQuest.GetStage() == 10)
 endif
 
 if (Game.GetPlayer().GetItemCount(SuvarisJournal.GetRef()) == 0)
-	WindhelmClanShatterShieldOffice.SetPublic(true)
-	WindhelmEastEmpireCompany.SetPublic(true)
+	(Game.GetFormFromFile(0x0001E11E, "Skyrim.esm") as Cell).SetPublic(true)
+	(Game.GetFormFromFile(0x00016777, "Skyrim.esm") as Cell).SetPublic(true)
 	SetObjectiveDisplayed(10, 1)
 else
+	(Game.GetFormFromFile(0x00016777, "Skyrim.esm") as Cell).SetPublic(true)
 	SetStage(20)
 endif
 
@@ -185,7 +186,8 @@ EndFunction
 ;BEGIN FRAGMENT Fragment_4
 Function Fragment_4()
 ;BEGIN CODE
-WindhelmClanShatterShieldOffice.SetPublic(false)
+
+(Game.GetFormFromFile(0x0001E11E, "Skyrim.esm") as Cell).SetPublic(false)
 SetObjectiveCompleted(20, 1)
 SetObjectiveDisplayed(30, 1)
 
@@ -202,7 +204,7 @@ EndFunction
 ;BEGIN FRAGMENT Fragment_26
 Function Fragment_26()
 ;BEGIN CODE
-WindhelmEastEmpireCompany.SetPublic(true)
+(Game.GetFormFromFile(0x00016777, "Skyrim.esm") as Cell).SetPublic(true)
 ;END CODE
 EndFunction
 ;END FRAGMENT
@@ -234,6 +236,12 @@ EndFunction
 ;BEGIN FRAGMENT Fragment_16
 Function Fragment_16()
 ;BEGIN CODE
+
+if !getstagedone(40)
+(Game.GetFormFromFile(0x00016777, "Skyrim.esm") as Cell).SetPublic(true)
+Alias_Adelaisa.GetRef().Enable()
+endif
+
 SetObjectiveCompleted(60, 1)
 SetObjectiveDisplayed(70, 1)
 
@@ -268,7 +276,7 @@ Alias_Adelaisa.GetActorRef().MakePlayerFriend()
 Alias_BoatAttackMarker.GetReference().Disable()
 
 MS10PostQuest.Start()
-WindhelmEastEmpireCompany.SetPublic(false)
+(Game.GetFormFromFile(0x00016777, "Skyrim.esm") as Cell).SetPublic(false)
 
 Stop()
 ;END CODE
@@ -307,5 +315,3 @@ Quest Property pTG04EECQuest  Auto
 LeveledItem Property Reward  Auto
 Quest Property Pointerquest  Auto  
 AchievementsScript Property AchievementsQuest  Auto  
-Cell Property WindhelmEastEmpireCompany Auto
-Cell Property WindhelmClanShatterShieldOffice Auto

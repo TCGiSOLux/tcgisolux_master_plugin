@@ -114,7 +114,7 @@ Quest __temp = self as Quest
 WEScript kmyQuest = __temp as WEScript
 ;END AUTOCAST
 ;BEGIN CODE
-;Debug.Trace("Starting Vampire Vigilants.")
+;Debug.Trace("Starting Vampire Vigilants/Dawnguard Bandits/Vampire Morag Tong Assassins/Dawnguard Volkihar Vampires.")
 ;END CODE
 EndFunction
 ;END FRAGMENT
@@ -122,8 +122,8 @@ EndFunction
 ;BEGIN FRAGMENT Fragment_1
 Function Fragment_1()
 ;BEGIN CODE
-;Second line complete, or vampires become hostile in some other way.
-;Debug.Trace("Stage 20 - Vampires become hostile.")
+;Second line complete, or Vampire Vigilants/Dawnguard Bandits/Vampire Morag Tong Assassins/Dawnguard Volkihar Vampires are become hostile in some other way.
+;Debug.Trace("Stage 20 - Vampire Vigilants/Dawnguard Bandits/Vampire Morag Tong Assassins/Dawnguard Volkihar Vampires are become hostile.")
 Alias_NameAlias_Vampire01.Clear()
 Alias_NameAlias_Vampire02.Clear()
 Alias_NameAlias_Vampire03.Clear()
@@ -167,7 +167,11 @@ EndFunction
 Function Fragment_0()
 ;BEGIN CODE
 ;Initial line complete. Wait for player to approach.
-;Debug.Trace("Stage 10 - Initial Line Complete")
+;Debug.Trace("Stage 10 - Initial Line Complete. Activating flags PlayerOnly, DisableOnUnload and MakeAggressiveAndAttackPlayerIfAttacked")
+(Alias_VampireLeader as WEAliasScript).DisableOnUnload = true
+(Alias_VampireLeader as WEAliasScript).MakeAggressiveAndAttackPlayerIfAttacked = true
+(Alias_VampireLeader as defaultSetStageOnAttackedRefAlias).PlayerOnly = true
+(Alias_Vampire02 as defaultSetStageOnAttackedRefAlias).PlayerOnly = true
 ;END CODE
 EndFunction
 ;END FRAGMENT

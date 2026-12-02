@@ -135,20 +135,16 @@ function IntroQuestCompleted(bool isHunterQuest = false, bool isVampireQuest = f
 	if isHunterQuest
 		GlobalToSet = DLC1IntroCompletedHunter
 		PlayerRef.AddToFaction(DLC1HunterFaction)
-		SolitudeOpening.setStage(200)
-		DawnguardAgents.Start()
-		VampireAgents.Start()
-		PlayerRef.AddPerk(DawnguardReduceDamage)
-		PlayerRef.AddPerk(DawnguardIncreaseDamage)
+		(Game.GetFormFromFile(0x000B2FD9, "Skyrim.esm") as Quest).SetStage(200)
+		(Game.GetFormFromFile(0x00013BA1, "TCGiSOLux Master Plugin Interior.esm") as Quest).Start()
+		(Game.GetFormFromFile(0x00001816, "TCGiSOLux Master Plugin Interior.esm") as Quest).Start()
 		QuestType = 1
 	elseif isVampireQuest
 		GlobalToSet = DLC1IntroCompletedVampire
 		PlayerRef.addToFaction(DLC1VampireFaction)
-		SolitudeOpening.setStage(200)
-		DawnguardAgents.Start()
-		VampireAgents.Start()
-		PlayerRef.AddPerk(VampireReduceDamage)
-		PlayerRef.AddPerk(VampireIncreaseDamage)
+		(Game.GetFormFromFile(0x000B2FD9, "Skyrim.esm") as Quest).SetStage(200)
+		(Game.GetFormFromFile(0x00013BA1, "TCGiSOLux Master Plugin Interior.esm") as Quest).Start()
+		(Game.GetFormFromFile(0x00001816, "TCGiSOLux Master Plugin Interior.esm") as Quest).Start()
 		QuestType = 2
 	endif
 

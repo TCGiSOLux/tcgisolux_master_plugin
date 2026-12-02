@@ -70,10 +70,20 @@ WEScript kmyQuest = __temp as WEScript
 ;END AUTOCAST
 ;BEGIN CODE
 ; debug.trace(self + "stage 255, calling DeleteWhenAble() on created aliases")
+
+if !GetStageDone(10)
 Alias_Actor1.GetReference().DeleteWhenAble()
+else
+Utility.Wait(5)
+Alias_Actor1.GetReference().Delete()
+endif
 
 if !GetStageDone(20)
    Alias_Note.GetReference().Delete()
+endif
+
+if !GetStageDone(200)
+FailAllObjectives()
 endif
 
 ; debug.trace(self + "stage 255, calling ReArmTrigger() on trigger" + Alias_Trigger.GetReference())
@@ -91,8 +101,6 @@ Alias_Actor1.GetActorReference().AddToFaction(WEPlayerEnemy)
 Book BlackBook = (Alias_BlackBook.GetReference().GetBaseObject() as Book)
 if( Game.GetPlayer().GetItemCount(BlackBook) > 0 )
 SetStage(200)
-else
-STOP()
 endif
 ;END CODE
 EndFunction
@@ -102,9 +110,14 @@ EndFunction
 Function Fragment_4()
 ;BEGIN CODE
 ; debug.trace(self + "stage 0")
+Book BlackBook = (Alias_BlackBook.GetReference().GetBaseObject() as Book)
+if( Game.GetPlayer().GetItemCount(BlackBook) > 0 )
+SetStage(200)
+else
 ObjectReference Note = Alias_Note.GetReference()
 Note.enable()
 Alias_Actor1.GetReference().AddItem(Note)
+endif
 ;END CODE
 EndFunction
 ;END FRAGMENT

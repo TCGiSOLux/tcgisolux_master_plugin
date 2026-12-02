@@ -97,7 +97,6 @@ Dawnguard.setActorValue( "Aggression", 2 ) ;USSEP 4.3.4 Bug #34500
 Victim.setActorValue( "Aggression", 2 ) ;USSEP 4.3.4 Bug #34500
 Dawnguard.startCombat(playerRef)
 Victim.startCombat(playerRef)
-Utility.Wait(5) ; give time to scene attack start properly
 CompleteQuest()
 Stop()
 ;END CODE

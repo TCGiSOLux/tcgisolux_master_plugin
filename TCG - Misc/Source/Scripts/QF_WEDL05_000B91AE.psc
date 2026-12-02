@@ -65,18 +65,22 @@ WEScript kmyQuest = __temp as WEScript
 ;END AUTOCAST
 ;BEGIN CODE
 ; debug.trace(self + "stage 0")
+(Alias_Thug as WEAliasScript).MakeAggressiveOnGainLOSToPlayer = false
 ;END CODE
 EndFunction
 ;END FRAGMENT
 
 ;BEGIN FRAGMENT Fragment_7
 Function Fragment_7()
+;BEGIN AUTOCAST TYPE WEScript
+Quest __temp = self as Quest
+WEScript kmyQuest = __temp as WEScript
+;END AUTOCAST
 ;BEGIN CODE
 ;Thug becomes hostile
+kmyquest.makeAliasAggressiveAndAttackPlayer(alias_Thug)
 WEDL05Faction.setEnemy(PlayerFaction)
-(alias_Thug.getReference() as actor).setAV("Aggression",2)
-(alias_Thug.getReference() as actor).startcombat(game.getplayer())
-(alias_Thug.getReference() as actor).evaluatePackage()
+(Alias_Thug as WEAliasScript).MakeAggressiveOnGainLOSToPlayer = true
 stop()
 ;END CODE
 EndFunction

@@ -92,8 +92,6 @@ function makeAliasAggressiveAndAttackPlayer(ReferenceAlias AliasToAnger)
 ; 	debug.trace(self + "makeAliasAggressiveAndAttackPlayer(" + AliasToAnger + ") removing actor (" + ActorRef + ") from WEPlayerFriend faction, adding to WEPlayerEnemy, and setting aggression to 2 if it's currently lower than 2")
 	
 	
-	ActorRef.RemoveFromFaction(Game.GetFormFromFile(0x0000360F, "TCGiSOLux Master Plugin Interior.esm") as Faction)
-	ActorRef.RemoveFromFaction(Game.GetFormFromFile(0x00000238, "TCGiSOLux Master Plugin Interior.esm") as Faction)
 	ActorRef.RemoveFromFaction(WEParentS.WEPlayerFriend)
 	
 	if ActorRef.GetActorValue("Aggression") < 2

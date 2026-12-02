@@ -1,6 +1,37 @@
 Scriptname TCGInitLoad extends ReferenceAlias
 
-int CurrentVersion
+;PAGE DLC1VAMPIRETURNSCRIPT
+ReferenceAlias Property NewVampire1 auto
+ReferenceAlias Property NewVampire2 auto
+ReferenceAlias Property NewVampire3 auto
+ReferenceAlias Property NewVampire4 auto
+ReferenceAlias Property NewVampire5 auto
+ReferenceAlias Property NewVampire6 auto
+ReferenceAlias Property NewVampire7 auto
+ReferenceAlias Property NewVampire8 auto
+ReferenceAlias Property NewVampire9 auto
+ReferenceAlias Property NewVampire10 auto
+ReferenceAlias Property NewVampire11 auto
+ReferenceAlias Property NewVampire12 auto
+ReferenceAlias Property NewVampire13 auto
+ReferenceAlias Property NewVampire14 auto
+ReferenceAlias Property NewVampire15 auto
+ReferenceAlias Property NewVampire16 auto
+ReferenceAlias Property NewVampire17 auto
+ReferenceAlias Property NewVampire18 auto
+ReferenceAlias Property NewVampire19 auto
+ReferenceAlias Property NewVampire20 auto
+ReferenceAlias Property NewVampire21 auto
+ReferenceAlias Property NewVampire22 auto
+ReferenceAlias Property NewVampire23 auto
+ReferenceAlias Property NewVampire24 auto
+ReferenceAlias Property NewVampire25 auto
+ReferenceAlias Property NewVampire26 auto
+ReferenceAlias Property NewVampire27 auto
+ReferenceAlias Property NewVampire28 auto
+ReferenceAlias Property NewVampire29 auto
+ReferenceAlias Property NewVampire30 auto
+;PAGE DLC1VAMPIRETURNSCRIPT
 
 Race Property DremoraRace Auto
 Race Property SnowElfRace Auto
@@ -28,6 +59,10 @@ Faction[] Property FriendFactions auto
 VoiceType Property DLC1FemaleVampire  Auto  
 VoiceType Property FemaleUniqueMirabelleErvine  Auto  
 
+bool Property NEWUpdateFound Auto Hidden
+bool Property UpdatingDone Auto Hidden
+bool Property Updating Auto Hidden
+bool Property CQEInitialized Auto Hidden
 bool Property DraeneiModInitialized Auto Hidden
 bool Property FemaleCreaturesInitialized Auto Hidden
 bool Property IDESpousesInitialized Auto Hidden
@@ -40,60 +75,35 @@ bool Property FDEJenassaInitialized Auto Hidden
 bool Property IDEStormcloaksInitialized Auto Hidden
 bool Property IDEDawnguardVigilantsInitialized Auto Hidden
 
-Event OnInit()
-
-CurrentVersion = 2159
-
-EndEvent
-
 Event OnPlayerLoadGame()
 	Race playerRace = Game.GetPlayer().GetActorBase().GetRace()
 	Faction TownMorthalFaction = Game.GetFormFromFile(0x0002817D, "Skyrim.esm") as Faction
 	Actor Alva = Game.GetFormFromFile(0x0001AA5C, "Skyrim.esm") as Actor
 	Actor Lami = Game.GetFormFromFile(0x0001AA61, "Skyrim.esm") as Actor
 	Actor Hroggar = Game.GetFormFromFile(0x0001AA5D, "Skyrim.esm") as Actor
+	Quest CQESampleForm = Game.GetFormFromFile(0x00005900, "CQE Companions Questline Expansion.esp") as Quest ;aaCQBase
 	Quest FemaleCreaturesSampleForm = Game.GetFormFromFile(0x00512924, "Female_Creatures.esp") as Quest ;BardSongsDUPLICATE001
 	Quest IDESpousesSampleForm = Game.GetFormFromFile(0x000003B9, "IDE Spouses.esp") as Quest ;aaSPzNoGeneric1
 	Quest FDEAlvaSampleForm = Game.GetFormFromFile(0x00000810, "FDE Alva.esp") as Quest ;aaAlva
 	Quest pMS14 = Game.GetFormFromFile(0x00025F3E, "Skyrim.esm") as Quest
+	FormList CrimeFactionsList = Game.GetFormFromFile(0x00026953, "Skyrim.esm") as FormList
 	FormList DLC1VampireHateFactions = Game.GetFormFromFile(0x0000989F, "Dawnguard.esm") as FormList
 	Quest aaAlvaOther = Game.GetFormFromFile(0x00000025, "FDE Alva.esp") as Quest
 
-	if CurrentVersion < 2159 ; This script handles TCGiSOLux.esm updates, DO NOT MODIFY THIS PAGE.
-		Debug.Notification("Old version (2159) are found")
-		Debug.Notification("Updating to v2.5 (2178)")
+	if !Game.GetPlayer().IsInFaction(Game.GetFormFromFile(0x000C4DE0, "Skyrim.esm") as Faction) && !Game.GetPlayer().IsInFaction(Game.GetFormFromFile(0x00091822, "Skyrim.esm") as Faction) && !Game.GetPlayer().IsInFaction(Game.GetFormFromFile(0x000071d3, "Dawnguard.esm") as Faction)
+        int cfIndex = 0
+        while (cfIndex < (DLC1VampireHateFactions).GetSize())
+            Debug.Trace("LOADING SAVE: Removing enemy flag from " + (DLC1VampireHateFactions).GetAt(cfIndex))
+            ((DLC1VampireHateFactions).GetAt(cfIndex) as Faction).SetPlayerEnemy(false)
+            cfIndex += 1
+        endwhile
+	endif
 
-		; Adding VO to DLC1RV16 formlist
-		Debug.Notification("Adding Voices to DLC1RV16 formlist...")
-		(Game.GetFormFromFile(0x000037F4, "TCGiSOLux Master Plugin Interior.esm") as FormList).AddForm(Game.GetFormFromFile(0x00013AE8, "Skyrim.esm") as VoiceType)
-		(Game.GetFormFromFile(0x000037F4, "TCGiSOLux Master Plugin Interior.esm") as FormList).AddForm(Game.GetFormFromFile(0x00013AE9, "Skyrim.esm") as VoiceType)
-		Debug.Notification("Updating to DLC1RV16 formlist are completed")
-		; Adding Voices non unique to Dawnguard DLC formlist
-		Debug.Notification("Adding Voices to DLC1VoicesNonUnique formlist...")
-		(Game.GetFormFromFile(0x00005E57, "Dawnguard.esm") as FormList).AddForm(Game.GetFormFromFile(0x000176F7, "Dawnguard.esm") as VoiceType)
-		Debug.Notification("Updating to DLC1VoicesNonUnique formlist are completed")
-		; Adding Voices non unique to Dragonborn DLC formlists
-		Debug.Notification("Adding Voices to DLC2VoicesNonUnique formlist...")
-		(Game.GetFormFromFile(0x00024CAA, "Dragonborn.esm") as FormList).AddForm(Game.GetFormFromFile(0x000176F7, "Dawnguard.esm") as VoiceType)
-		(Game.GetFormFromFile(0x00024CAA, "Dragonborn.esm") as FormList).AddForm(Game.GetFormFromFile(0x000176F8, "Dawnguard.esm") as VoiceType)
-		Debug.Notification("Updating to DLC2VoicesNonUnique formlist are completed")
-
-		Debug.Notification("Adding Voices to DLC2VoiceTypesNonUniquePlusFrea formlist...")
-		(Game.GetFormFromFile(0x000398EA, "Dragonborn.esm") as FormList).AddForm(Game.GetFormFromFile(0x000176F7, "Dawnguard.esm") as VoiceType)
-		(Game.GetFormFromFile(0x000398EA, "Dragonborn.esm") as FormList).AddForm(Game.GetFormFromFile(0x000176F8, "Dawnguard.esm") as VoiceType)
-		Debug.Notification("Updating to DLC2VoiceTypesNonUniquePlusFrea formlist are completed")
-
-		Debug.Notification("Adding Voices to DLC2VoiceTypesNonUniquePlusRiekling formlist...")
-		(Game.GetFormFromFile(0x0003B062, "Dragonborn.esm") as FormList).AddForm(Game.GetFormFromFile(0x000176F7, "Dawnguard.esm") as VoiceType)
-		(Game.GetFormFromFile(0x0003B062, "Dragonborn.esm") as FormList).AddForm(Game.GetFormFromFile(0x000176F8, "Dawnguard.esm") as VoiceType)
-		Debug.Notification("Updating to DLC2VoiceTypesNonUniquePlusRiekling formlist are completed")
-
-		Debug.Notification("Updating are completed. Setting current version to 2178.")
-		CurrentVersion = 2178
-	else
-		Debug.Notification("Current version (2178) are detected. Skipping update")
-	endif ; This script handles TCGiSOLux.esm updates, DO NOT MODIFY THIS PAGE.
-
+	if !Updating && !UpdatingDone
+	Updating = True
+	CrimeFactionsList.RemoveAddedForm(Game.GetFormFromFile(0x000007DF, "TCGiSOLux Master Plugin Interior.esm") as Faction)
+	UpdatingDone = True
+	endif
 
 	if (FDEAlvaSampleForm && !FDEAlvaInitialized)
 		;-----------------------------------------------------------------------------------------------------
@@ -161,6 +171,31 @@ Event OnPlayerLoadGame()
 		Formlist HFVoiceRoughF = Game.GetFormFromFile( 0x00000009, "IDE Spouses.esp" ) as Formlist
 		HFVoiceRoughF.AddForm(FemaleUniqueMirabelleErvine)
 		HFVoiceRoughF.AddForm(DLC1FemaleVampire)
+	EndIf
+
+	if (CQESampleForm && !CQEInitialized)
+		;Initialize Companions Questline Expansion (CQE).
+		CQEInitialized = True
+		(Game.GetFormFromFile(0x0000BCFB, "CQE Companions Questline Expansion.esp") as Faction).SetAlly(Game.GetFormFromFile(0x00048362, "Skyrim.esm") as Faction)
+		(Game.GetFormFromFile(0x0002A6DD, "CQE Companions Questline Expansion.esp") as Faction).SetEnemy(Game.GetFormFromFile(0x0000BCFB, "CQE Companions Questline Expansion.esp") as Faction, true, true)
+		(Game.GetFormFromFile(0x0002A6DD, "CQE Companions Questline Expansion.esp") as Faction).SetEnemy(Game.GetFormFromFile(0x000CBBC5, "CQE Companions Questline Expansion.esp") as Faction, true, true)
+		(Game.GetFormFromFile(0x0004DEF7, "CQE Companions Questline Expansion.esp") as Faction).SetAlly(Game.GetFormFromFile(0x00048362, "Skyrim.esm") as Faction, true, true)
+		(Game.GetFormFromFile(0x0004DEF7, "CQE Companions Questline Expansion.esp") as Faction).SetAlly(Game.GetFormFromFile(0x000AA0A4, "Skyrim.esm") as Faction, true, true)
+		(Game.GetFormFromFile(0x00052019, "CQE Companions Questline Expansion.esp") as Faction).SetAlly(PlayerFaction)
+		(Game.GetFormFromFile(0x0005C22C, "CQE Companions Questline Expansion.esp") as Faction).SetEnemy(PlayerFaction)
+		(Game.GetFormFromFile(0x0005C22C, "CQE Companions Questline Expansion.esp") as Faction).SetEnemy(Game.GetFormFromFile(0x0001F15B, "CQE Companions Questline Expansion.esp") as Faction, true, true)
+		(Game.GetFormFromFile(0x0005C22C, "CQE Companions Questline Expansion.esp") as Faction).SetEnemy(Game.GetFormFromFile(0x00052019, "CQE Companions Questline Expansion.esp") as Faction, true, true)
+
+		if !(Game.GetFormFromFile(0x0005302A, "CQE Companions Questline Expansion.esp") as Quest).getstagedone(40)
+		(Game.GetFormFromFile(0x0005D265, "CQE Companions Questline Expansion.esp") as Faction).SetAlly(PlayerFaction, true, true)
+		(Game.GetFormFromFile(0x0005D265, "CQE Companions Questline Expansion.esp") as Faction).SetAlly(WarlockFaction, true, true)
+		(Game.GetFormFromFile(0x0005D265, "CQE Companions Questline Expansion.esp") as Faction).SetAlly(Game.GetFormFromFile(0x000AA0A4, "Skyrim.esm") as Faction)
+		endif
+		(Game.GetFormFromFile(0x000CBBC5, "CQE Companions Questline Expansion.esp") as Faction).SetEnemy(PlayerFaction, false, false)
+		(Game.GetFormFromFile(0x000CBBC5, "CQE Companions Questline Expansion.esp") as Faction).SetEnemy(BanditFaction, false, false)
+		(Game.GetFormFromFile(0x000CBBC5, "CQE Companions Questline Expansion.esp") as Faction).SetEnemy(Game.GetFormFromFile(0x00048362, "Skyrim.esm") as Faction, false, false)
+		(Game.GetFormFromFile(0x000CBBC5, "CQE Companions Questline Expansion.esp") as Faction).SetEnemy(Game.GetFormFromFile(0x000AA0A4, "Skyrim.esm") as Faction, false, false)
+		(Game.GetFormFromFile(0x000CBBC5, "CQE Companions Questline Expansion.esp") as Faction).SetEnemy(Game.GetFormFromFile(0x0000BCFB, "CQE Companions Questline Expansion.esp") as Faction, false, false)
 	EndIf
 
 	if (FemaleCreaturesSampleForm && !FemaleCreaturesInitialized)

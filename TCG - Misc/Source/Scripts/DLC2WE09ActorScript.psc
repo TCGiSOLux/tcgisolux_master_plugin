@@ -30,13 +30,15 @@ Event OnCellDetach()
 EndEvent
 
 Event OnHit(ObjectReference akAggressor, Form akSource, Projectile akProjectile, bool abPowerAttack, bool abSneakAttack, bool abBashAttack, bool abHitBlocked)
-	if akAggressor == Game.GetPlayer()
+	if akAggressor != Game.GetPlayer() && DLC2MQ01.GetStage() < 10
+	GetOwningQuest().Stop()
+	else
 	setSearchObjective()
 	endif
 EndEvent
 
 Event OnDeath(Actor akKiller)
-	if GetReference().GetDistance(Game.GetPlayer()) < 2500
+	if SELF.GetReference().GetDistance(Game.GetPlayer()) < 1000
 	setSearchObjective()
 	endif
 EndEvent

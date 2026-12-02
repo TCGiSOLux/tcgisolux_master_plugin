@@ -137,7 +137,7 @@ DLC1RV10Script kmyQuest = __temp as DLC1RV10Script
 ;BEGIN CODE
 DLC1Radiant.QuestAccepted(self)
 DLC1RV10DoOnce.SetValue(1)
-If DLC1VQ01MiscObjective.GetStageDone(200) == 1 && DLC1VQ01MiscObjective.GetStageDone(250) == 0
+If DLC1VQ01MiscObjective.GetStageDone(200) && !DLC1VQ01MiscObjective.GetStageDone(250)
   DLC1VQ01MiscObjective.setStage(250) ; Added By TCGiSOLux Master Plugin Interior
 Endif
 DLC1DawnguardHQ01.SetFactionOwner(DLC1HunterFaction) ; Added By TCGiSOLux Master Plugin Interior
@@ -163,13 +163,13 @@ kmyquest.StripEssentialAndEnable(Alias_Jill) ; Added By TCGiSOLux Master Plugin 
 kmyquest.StripEssentialAndEnable(Alias_Ingmarne) ; Added By TCGiSOLux Master Plugin Interior
 kmyquest.StripEssentialAndEnable(Alias_HekatahMoabul) ; Added By TCGiSOLux Master Plugin Interior
 kmyquest.StripEssentialAndEnable(Alias_UthgerdTorbaldsen) ; Added By TCGiSOLux Master Plugin Interior
+Alias_Isran.GetActorReference().GetActorBase().SetProtected(true) ; Make correctly to dead count, if he's dead
 DLC1DawnguardGateRef1.Disable()
 DLC1DawnguardGateRef2.Disable()
 DLC1DawnguardGateRef3.Disable()
 Alias_Sorine.GetActorReference().SetOutfit(kmyquest.DLC1OutfitSorine)
 Alias_Gunmar.GetActorReference().SetOutfit(kmyquest.DLC1OutfitGunmar)
 Alias_Florentius.GetActorReference().SetOutfit(DLC1FlorentiusOutfit) ; Added by UDGP 1.1.3
-;DLC1HunterFaction.SetPlayerEnemy(true)
 ;END CODE
 EndFunction
 ;END FRAGMENT

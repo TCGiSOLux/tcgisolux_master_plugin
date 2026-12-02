@@ -84,6 +84,10 @@ WEScript kmyQuest = __temp as WEScript
 ;END AUTOCAST
 ;BEGIN CODE
 ;Debug.Trace("Spawning Taron and Guards")
+(Alias_Taron as WEAliasScript).MakeAggressiveOnGainLOSToPlayer = false
+(Alias_Guard01 as WEAliasScript).MakeAggressiveOnGainLOSToPlayer = false
+(Alias_Guard02 as WEAliasScript).MakeAggressiveOnGainLOSToPlayer = false
+(Alias_Guard03 as WEAliasScript).MakeAggressiveOnGainLOSToPlayer = false
 ;END CODE
 EndFunction
 ;END FRAGMENT
@@ -106,10 +110,6 @@ Alias_Guard03.GetActorRef().RemoveFromFaction(Game.GetFormFromFile(0x0001DD09, "
 DLC1_WESC09Faction.SetEnemy(PlayerFaction)
 
 if !GetStageDone(50)
-kmyquest.makeAliasAggressiveAndAttackPlayer(Alias_Taron)
-kmyquest.makeAliasAggressiveAndAttackPlayer(Alias_Guard01)
-kmyquest.makeAliasAggressiveAndAttackPlayer(Alias_Guard02)
-kmyquest.makeAliasAggressiveAndAttackPlayer(Alias_Guard03)
 Alias_Taron.GetActorReference().kill(Game.GetPlayer())
 Alias_Guard01.GetActorReference().kill(Game.GetPlayer())
 Alias_Guard02.GetActorReference().kill(Game.GetPlayer())
@@ -140,11 +140,16 @@ Alias_Guard01.GetActorRef().EvaluatePackage()
 Alias_Guard02.GetActorRef().EvaluatePackage()
 Alias_Guard03.GetActorRef().EvaluatePackage()
 DLC1_WESC09Faction.SetEnemy(PlayerFaction)
-CompleteQuest()
+(Alias_Taron as WEAliasScript).MakeAggressiveOnGainLOSToPlayer = true
+(Alias_Guard01 as WEAliasScript).MakeAggressiveOnGainLOSToPlayer = true
+(Alias_Guard02 as WEAliasScript).MakeAggressiveOnGainLOSToPlayer = true
+(Alias_Guard03 as WEAliasScript).MakeAggressiveOnGainLOSToPlayer = true
 kmyquest.makeAliasAggressiveAndAttackPlayer(Alias_Taron)
 kmyquest.makeAliasAggressiveAndAttackPlayer(Alias_Guard01)
 kmyquest.makeAliasAggressiveAndAttackPlayer(Alias_Guard02)
 kmyquest.makeAliasAggressiveAndAttackPlayer(Alias_Guard03)
+kmyquest.StopQuestWhenAliasesUnload = true
+CompleteQuest()
 Stop()
 ;END CODE
 EndFunction

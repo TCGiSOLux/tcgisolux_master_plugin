@@ -117,6 +117,8 @@ Event OnLoad()
 	EndIf
 	
 	if KillOnLoad || DisintegrateOnLoad
+		GetActorReference().GetActorBase().SetEssential(false)
+		GetActorReference().GetActorBase().SetProtected(false)
 		GetActorReference().kill()
 	EndIf
 	

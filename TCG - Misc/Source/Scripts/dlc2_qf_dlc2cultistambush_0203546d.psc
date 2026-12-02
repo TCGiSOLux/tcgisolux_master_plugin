@@ -35,7 +35,7 @@ ReferenceAlias Property Alias_CenterMarker Auto
 ;BEGIN FRAGMENT Fragment_0
 Function Fragment_0()
 ;BEGIN CODE
-;THIS IS INDENTICAL TO STAGE 10 IN DLCWE09 & DLC2CultistAmbush & DLC2CultistAmbush2 quests
+;THIS IS INDENTICAL TO STAGE 10 IN DLC2WE09 & DLC2CultistAmbush & DLC2CultistAmbush2 quests
 ;***ALL CHANGES NEED TO GO BOTH PLACES!!!****
 
 ;Cultists should attack

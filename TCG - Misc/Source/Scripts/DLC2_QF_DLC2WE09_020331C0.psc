@@ -65,6 +65,10 @@ Function Fragment_5()
 
 ;Cultists should attack
 
+(Alias_Actor1 as WEAliasScript).DisableOnUnload = true
+(Alias_Actor2 as WEAliasScript).DisableOnUnload = true
+(Alias_Actor3 as WEAliasScript).DisableOnUnload = true
+
 Actor Cultist1 = Alias_Actor1.GetActorReference()
 Actor Cultist2 = Alias_Actor2.GetActorReference()
 Actor Cultist3 = Alias_Actor3.GetActorReference()
@@ -129,9 +133,10 @@ WEScript kmyQuest = __temp as WEScript
 ;END AUTOCAST
 ;BEGIN CODE
 ; debug.trace(self + "stage 255, calling DeleteWhenAble() on created aliases")
-if DLC2MQ01.GetStageDone(5) && !DLC2MQ01.GetStageDone(10)
-Alias_Actor2.GetReference().DeleteWhenAble()
+
+if DLC2MQ01.GetStage() < 10
 Alias_Actor3.GetReference().DeleteWhenAble()
+Alias_Actor2.GetReference().DeleteWhenAble()
 Alias_Actor1.GetReference().DeleteWhenAble()
 endif
 
@@ -153,19 +158,21 @@ Function Fragment_4()
 ; debug.trace(self + "stage 0")
 
 if DLC2MQ01.GetStage() >= 5
-    Alias_Actor1.GetActorReference().RemoveFromFaction(dunPrisonerFaction)
-    Alias_Actor2.GetActorReference().RemoveFromFaction(dunPrisonerFaction)
-    Alias_Actor3.GetActorReference().RemoveFromFaction(dunPrisonerFaction)
-    Alias_Actor1.GetActorReference().RemoveFromFaction(WEPlayerFriend)
-    Alias_Actor2.GetActorReference().RemoveFromFaction(WEPlayerFriend)
-    Alias_Actor3.GetActorReference().RemoveFromFaction(WEPlayerFriend)
-    Alias_Actor1.GetActorReference().AddToFaction(WEPlayerEnemy)
-    Alias_Actor2.GetActorReference().AddToFaction(WEPlayerEnemy)
-    Alias_Actor3.GetActorReference().AddToFaction(WEPlayerEnemy)
-
-   Alias_Actor1.GetActorReference().SetActorValue("Aggression", 1)
-   Alias_Actor2.GetActorReference().SetActorValue("Aggression", 1)
-   Alias_Actor3.GetActorReference().SetActorValue("Aggression", 1)
+Alias_Actor1.GetActorReference().RemoveFromFaction(dunPrisonerFaction)
+Alias_Actor1.GetActorReference().RemoveFromFaction(WEPlayerFriend)
+Alias_Actor1.GetActorReference().AddToFaction(WEPlayerEnemy)
+Alias_Actor1.GetActorReference().SetActorValue("Aggression", 1)
+Alias_Actor2.GetActorReference().RemoveFromFaction(dunPrisonerFaction)
+Alias_Actor2.GetActorReference().RemoveFromFaction(WEPlayerFriend)
+Alias_Actor2.GetActorReference().AddToFaction(WEPlayerEnemy)
+Alias_Actor2.GetActorReference().SetActorValue("Aggression", 1)
+Alias_Actor3.GetActorReference().RemoveFromFaction(dunPrisonerFaction)
+Alias_Actor3.GetActorReference().RemoveFromFaction(WEPlayerFriend)
+Alias_Actor3.GetActorReference().AddToFaction(WEPlayerEnemy)
+Alias_Actor3.GetActorReference().SetActorValue("Aggression", 1)
+(Alias_Actor1 as WEAliasScript).DisableOnUnload = true
+(Alias_Actor2 as WEAliasScript).DisableOnUnload = true
+(Alias_Actor3 as WEAliasScript).DisableOnUnload = true
 endif
 ;END CODE
 EndFunction

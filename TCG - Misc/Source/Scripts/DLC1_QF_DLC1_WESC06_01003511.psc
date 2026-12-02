@@ -197,7 +197,7 @@ if !GetStageDone(2) || !GetStageDone(40)
      Alias_Dawnguard.GetActorReference().Enable()
      Alias_Vampire01.GetActorReference().Enable()
      Alias_Vampire02.GetActorReference().Enable()
-     Alias_Dawnguard.GetActorReference().kill()
+     Alias_Dawnguard.GetActorReference().kill(game.getplayer())
      Alias_Vampire01.GetActorReference().kill()
      Alias_Vampire02.GetActorReference().kill()
 EndIf

@@ -91,9 +91,9 @@ WEScript kmyQuest = __temp as WEScript
 ;BEGIN CODE
 ; debug.trace(self + "stage 0, kill soldiers and remove all items")
 
-Alias_Soldier1.GetActorReference().kill(Game.GetPlayer())
-Alias_Soldier2.GetActorReference().kill(Game.GetPlayer())
-Alias_Soldier3.GetActorReference().kill(Game.GetPlayer())
+Alias_Soldier1.GetActorReference().kill(Alias_Bandit1.GetActorRef())
+Alias_Soldier2.GetActorReference().kill(Alias_Bandit2.GetActorRef())
+Alias_Soldier3.GetActorReference().kill(Alias_Bandit3.GetActorRef())
 
 Alias_Soldier1.GetActorReference().RemoveAllItems()
 Alias_Soldier2.GetActorReference().RemoveAllItems()
@@ -148,9 +148,9 @@ WEScript kmyQuest = __temp as WEScript
 alias_Soldier1.GetReference().Delete()
 alias_Soldier2.GetReference().Delete()
 alias_Soldier3.GetReference().Delete()
-alias_Bandit1.GetReference().DeleteWhenAble()
-alias_Bandit2.GetReference().DeleteWhenAble()
 alias_Bandit3.GetReference().DeleteWhenAble()
+alias_Bandit2.GetReference().DeleteWhenAble()
+alias_Bandit1.GetReference().DeleteWhenAble()
 ;END CODE
 EndFunction
 ;END FRAGMENT

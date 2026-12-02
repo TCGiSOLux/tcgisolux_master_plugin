@@ -121,6 +121,7 @@ EndFunction
 Function Fragment_2()
 ;BEGIN CODE
 DLC1VampireFaction.SetAlly(DLC1SeranaFaction)
+DLC1VampireFaction.SetAlly(DLC1VampireFaction)
 SetStage(10)
 ;END CODE
 EndFunction
@@ -129,11 +130,11 @@ EndFunction
 ;BEGIN FRAGMENT Fragment_6
 Function Fragment_6()
 ;BEGIN CODE
+Alias_RedwaterDenDoor.GetReference().Lock()
+
 SetObjectiveCompleted(20,1)
 SetObjectiveDisplayed(30,1)
-Alias_RedwaterDenDoor.GetReference().Lock()
-Alias_SaloniaAlias.GetActorReference().RemoveFromFaction(DLC1VampireFaction)
-Alias_StalfAlias.GetActorReference().RemoveFromFaction(DLC1VampireFaction)
+
 ;Disable the closed secret door, enable the open secret door
 Alias_SecretDoorParent.getReference().Enable(Alias_SecretDoorParent.getReference())
 ;END CODE
@@ -180,12 +181,20 @@ EndFunction
 ;BEGIN FRAGMENT Fragment_8
 Function Fragment_8()
 ;BEGIN CODE
+Alias_SaloniaAlias.GetActorReference().GetActorBase().SetEssential(False)
+Alias_StalfAlias.GetActorReference().GetActorBase().SetEssential(False)
+
+;UPDATE V2.35, MAKE HOSTILITY TO DAWNGUARD AGENTS
+(Game.GetFormFromFile(0x0000D90E, "Dawnguard.esm") as Quest).Stop()
+(Game.GetFormFromFile(0x000B2FD9, "Skyrim.esm") as Quest).SetStage(200)
+(Game.GetFormFromFile(0x00013BA1, "TCGiSOLux Master Plugin Interior.esm") as Quest).Start()
+(Game.GetFormFromFile(0x00001816, "TCGiSOLux Master Plugin Interior.esm") as Quest).Start()
+Utility.Wait(5)
+Alias_SaloniaAlias.GetActorReference().RemoveFromFaction(DLC1VampireFaction)
+Alias_StalfAlias.GetActorReference().RemoveFromFaction(DLC1VampireFaction)
+DLC1VampireIntroEnemyFaction.SetEnemy(PlayerFaction, false, false)
 SetObjectiveFailed(35, 1)
 SetObjectiveDisplayed(40,1)
-Alias_StalfAlias.GetActorReference().GetActorBase().SetEssential(False)
-Alias_SaloniaAlias.GetActorReference().GetActorBase().SetEssential(False)
-
-DLC1VampireIntroEnemyFaction.SetEnemy(PlayerFaction, false, false)
 
 ;Clean up Serana's room back at the castle
 ;	The player is garunteed not to be in the castle
@@ -199,13 +208,13 @@ Function Fragment_3()
 ;BEGIN CODE
 ;run if player are joining to Dawnguard, just to get rid of actors we no longer need for questline and get them back in the Castle
 ;also fails quest so it isn't left running for rest of game
-FormList CrimeFactions = Game.GetFormFromFile(0x0000989F, "Dawnguard.esm") as FormList
-
 Alias_StalfAlias.TryToStopCombat()
 Alias_SaloniaAlias.TryToStopCombat()
 Game.GetPlayer().StopCombatAlarm()
 Alias_StalfAlias.GetActorReference().StopCombatAlarm()
 Alias_SaloniaAlias.GetActorReference().StopCombatAlarm()
+Alias_SaloniaAlias.GetActorReference().AddToFaction(DLC1VampireFaction)
+Alias_StalfAlias.GetActorReference().AddToFaction(DLC1VampireFaction)
 DLC1VampireIntroEnemyFaction.SetEnemy(PlayerFaction, true, true)
 Game.GetPlayer().RemoveItem(Alias_DLC1VampireBaseIntroChaliceAlias.GetReference(), 1)
 Game.GetPlayer().RemoveItem(Alias_FilledChaliceAlias.GetReference(), 1)
@@ -214,10 +223,11 @@ Alias_StalfAlias.GetActorReference().EvaluatePackage()
 Alias_SaloniaAlias.GetActorReference().EvaluatePackage()
 Alias_VingalmoAlias.GetActorReference().EvaluatePackage()
 Alias_OrthjolfAlias.GetActorReference().EvaluatePackage()
+SetObjectiveDisplayed(40,0)
 
 int cfIndex = 0
-while (cfIndex < CrimeFactions.GetSize())
-(CrimeFactions.GetAt(cfIndex) as Faction).SetPlayerEnemy(FALSE)
+while (cfIndex < (Game.GetFormFromFile(0x0000989F, "Dawnguard.esm") as FormList).GetSize())
+((Game.GetFormFromFile(0x0000989F, "Dawnguard.esm") as FormList).GetAt(cfIndex) as Faction).SetPlayerEnemy(false)
 cfIndex += 1
 endwhile
 

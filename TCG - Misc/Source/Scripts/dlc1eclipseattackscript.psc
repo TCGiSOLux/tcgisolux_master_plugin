@@ -37,7 +37,7 @@ Function MoveAndEnableAttackersToFathestSpawnPointAlias()
 	Quest MS01 = Game.GetFormFromFile( 0x00018B4B, "Skyrim.esm" ) as Quest
 	Quest MS02 = Game.GetFormFromFile( 0x00040a5e, "Skyrim.esm" ) as Quest
 	Quest SolitudeOpening = Game.GetFormFromFile( 0x000B2FD9, "Skyrim.esm" ) as Quest
-	Quest RelationshipMarriage = Game.GetFormFromFile( 0x00074793, "Skyrim.esm" ) as Quest
+	Quest RelationshipMarriageWedding = Game.GetFormFromFile( 0x0007404E, "Skyrim.esm" ) as Quest
 	Quest MS01IntroWorldScene = Game.GetFormFromFile( 0x000AF75F, "Skyrim.esm" ) as Quest
 	Quest MS01GuardScene = Game.GetFormFromFile( 0x000D66F2, "Skyrim.esm" ) as Quest
 	Quest MS01ForswornScene = Game.GetFormFromFile( 0x000D6710, "Skyrim.esm" ) as Quest
@@ -53,61 +53,75 @@ Function MoveAndEnableAttackersToFathestSpawnPointAlias()
 	bool StopQuest = False
 
 	if( MS01Ambush.GetStageDone(10) && !MS01Ambush.GetStageDone(100) )
+		DLC1EclipseAttackGuardHellos.SetValue(0)
 		StopQuest = True
 	EndIf
 
 	if( AttackLoc == WindhelmLocation )
 		if( MS11.IsRunning() || (DB01.IsRunning() && DB01.GetStage() < 20) )
+			DLC1EclipseAttackGuardHellos.SetValue(0)
 			StopQuest = True
 		EndIf
 	ElseIf( AttackLoc == SolitudeLocation )
 		if( SolitudeOpening.GetStage() < 20 )
+			DLC1EclipseAttackGuardHellos.SetValue(0)
 			StopQuest = True
 		EndIf
 		if( MS05.GetStage() >= 150 && MS05.Getstage() < 300 )
+			DLC1EclipseAttackGuardHellos.SetValue(0)
 			StopQuest = true
 		endif
 		if( AlvaQuest.GetStage() >= 5 && AlvaQuest.GetStage() < 119 && !AlvaVolkiharCourt.GetStageDone(20) )
+			DLC1EclipseAttackGuardHellos.SetValue(0)
 			StopQuest = true
 		endif
 	ElseIf( AttackLoc == MarkarthLocation )
 		if( !MS01IntroWorldScene.GetStageDone(500) )
+			DLC1EclipseAttackGuardHellos.SetValue(0)
 			StopQuest = True
 		EndIf
-		if( MS01.GetStageDone(90) == 1 && !MS01.GetStageDone(95) )
+		if( MS01.GetStageDone(90) && !MS01.GetStageDone(95) )
+			DLC1EclipseAttackGuardHellos.SetValue(0)
 			StopQuest = True
 		EndIf
 		if( MS01GuardScene.IsRunning() )
+			DLC1EclipseAttackGuardHellos.SetValue(0)
 			StopQuest = True
 		EndIf
 		if( MS01ForswornScene.IsRunning() )
+			DLC1EclipseAttackGuardHellos.SetValue(0)
 			StopQuest = True
 		EndIf
-		if( MS02.GetStageDone(80) == 1 && !MS02.GetStageDone(100) )
+		if( MS02.GetStageDone(80) && !MS02.GetStageDone(100) )
+			DLC1EclipseAttackGuardHellos.SetValue(0)
 			StopQuest = True
 		EndIf
-		if( MS02.GetStageDone(200) == 1 && !MS02.GetStageDone(250) )
+		if( MS02.GetStageDone(200) && !MS02.GetStageDone(250) )
+			DLC1EclipseAttackGuardHellos.SetValue(0)
 			StopQuest = True
 		EndIf
 	ElseIf( AttackLoc == RiftenLocation )
-		if( RelationshipMarriage.GetStage() >= 20 && RelationshipMarriage.Getstage() < 99 )
+		if( RelationshipMarriageWedding.GetStage() >= 10 && RelationshipMarriageWedding.GetStage() < 100 )
+			DLC1EclipseAttackGuardHellos.SetValue(0)
 			StopQuest = true
 		endif
 	ElseIf( AttackLoc == WhiterunLocation )
 		if( MS08Argue.IsRunning() && DialogueWhiterun.Getstage() < 39 )
+			DLC1EclipseAttackGuardHellos.SetValue(0)
 			StopQuest = true
 		endif
 	ElseIf( AttackLoc == MorthalLocation )
 		if( pMS14.GetStageDone(95) && !pMS14.GetStageDone(97) )
+			DLC1EclipseAttackGuardHellos.SetValue(0)
 			StopQuest = true
 		endif
 		if( AlvaQuest.GetStage() >= 5 && AlvaQuest.GetStage() < 119 )
+			DLC1EclipseAttackGuardHellos.SetValue(0)
 			StopQuest = true
 		endif
 	EndIf
 	
 	if( StopQuest )
-		DLC1EclipseAttackGuardHellos.SetValue(0)
 		Stop()
 		Return
 	EndIf	
@@ -171,7 +185,7 @@ Function SetNextChance()
 
 	int NewChance
 
-	if DLC1EclipseActive.GetValue() == 1
+	if DLC1EclipseActive.GetValue()
 		NewChance = 100; starts game at 100 chance for Vampires, at 50 chance for Dawnguard
 		DLC1EclipseAttackNextChanceEclipse.SetValue(NewChance)
 

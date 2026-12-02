@@ -40,7 +40,8 @@ locationalias Property Alias_myHoldSons Auto
 ;BEGIN FRAGMENT Fragment_9
 Function Fragment_9()
 ;BEGIN CODE
-;playerHasPaid, argonian is leaving
+;Player has paid, Deep-In-His-Cups/Sylvanas is leaving, make complete this quest
+CompleteQuest()
 Stop()
 ;END CODE
 EndFunction
@@ -95,10 +96,6 @@ EndFunction
 ;BEGIN FRAGMENT Fragment_7
 Function Fragment_7()
 ;BEGIN CODE
-;Thug becomes hostile
-;WEDL08Faction.setEnemy(PlayerFaction)
-;(alias_DeepInHisCups.getReference() as actor).setAV("Aggression",1)
-;(alias_DeepInHisCups.getReference() as actor).evaluatePackage()
 (alias_DeepInHisCups.getReference() as actor).startcombat(game.getplayer())
 Stop()
 ;END CODE

@@ -97,6 +97,7 @@ else
 (Alias_Farmer02.getReference() as Actor).additem(Gold, goldGiven)
 endif
 
+;player paid farmers, make stop
 if getstagedone(10) || getstagedone(15)
 stop()
 endif

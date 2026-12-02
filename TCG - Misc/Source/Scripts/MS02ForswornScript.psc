@@ -4,6 +4,8 @@ Event OnDeath(Actor akKiller)
 
 	If akKiller == Game.GetPlayer()
 		GetOwningQuest().SetStage(200)
+		(Game.GetFormFromFile(0x00003375, "Dawnguard.esm") as Faction).SetPlayerEnemy(false)
+		(Game.GetFormFromFile(0x00003376, "Dawnguard.esm") as Faction).SetPlayerEnemy(false)
 
 		int cfIndex = 0
 		if (cfIndex < (Game.GetFormFromFile(0x00026953, "Skyrim.esm") as FormList).GetSize())
@@ -14,7 +16,7 @@ Event OnDeath(Actor akKiller)
 		endif
 
 		if getowningquest().getstagedone(0)
-		(Game.GetFormFromFile(0x0002816B, "Skyrim.esm") as Faction).SetCrimeGold(3000)
+		(Game.GetFormFromFile(0x0002816C, "Skyrim.esm") as Faction).SetCrimeGold(3000)
 		endif
 	EndIf
 

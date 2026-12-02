@@ -18,41 +18,35 @@ EndState
 
 State Listening
 	Event onBeginState()
-	if( !unloaded )
+	if( !unloaded && MS05KingOlafsFestival.getstagedone(10) )
 	unRegisterForUpdate()
 	registerForSingleUpdate(minBreakdownTimer)
-	EndIf
-	endEvent
-	
-	Event OnUnload()
-	if( !unloaded )
-	unloaded = True
-	MS05KingOlafsFestival.Setstage(20)
-	MS05KingOlafsFestival.Setstage(Stage)
-	EndIf
-	endEvent
-	
-	Event onCellDetach()
-	if( !unloaded )
-	unloaded = True
-	MS05KingOlafsFestival.Setstage(20)
-	MS05KingOlafsFestival.Setstage(Stage)
 	EndIf
 	endEvent
 Endstate
 
 State Done
-	Event onCellDetach()
-		if !MS05KingOlafsFestival.GetStageDone(Stage) || !unloaded
-			Debug.Notification("Restarting FestivalEndScript...")
-			GotoState("Listening")
-		endIf
-	endEvent
 EndState
 
+Event OnUnload()
+if !unloaded && MS05KingOlafsFestival.getstagedone(10)
+unloaded = True
+MS05KingOlafsFestival.Setstage(20)
+MS05KingOlafsFestival.Setstage(Stage)
+unRegisterForUpdate()
+EndIf
+endEvent
+
+Event onCellDetach()
+if !unloaded && MS05KingOlafsFestival.getstagedone(10)
+unloaded = True
+MS05KingOlafsFestival.Setstage(20)
+MS05KingOlafsFestival.Setstage(Stage)
+unRegisterForUpdate()
+EndIf
+endEvent
+
 Event onUpdate()
-	;if !self.getParentCell().isAttached()
-	;USKP 2.0.1 - Changed to use Is3DLoaded since GetParentCell will always return none when not attached.
 	if( !Is3DLoaded() && !unloaded )
 		Float CurrentHour = GameHour.GetValue()
 		

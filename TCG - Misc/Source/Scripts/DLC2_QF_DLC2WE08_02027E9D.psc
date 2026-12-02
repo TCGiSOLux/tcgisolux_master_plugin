@@ -65,6 +65,8 @@ if (Alias_Note.GetReference() != None)
 ObjectReference Note = Alias_Note.GetReference()
 Note.enable()
 Alias_Actor1.GetReference().AddItem(Note)
+else
+(Alias_Actor1 as WEAliasScript).DisableOnUnload = true
 EndIf
 ;END CODE
 EndFunction
@@ -92,6 +94,7 @@ EndFunction
 Function Fragment_5()
 ;BEGIN CODE
 ;player has taken note
+(Alias_Actor1 as WEAliasScript).DisableOnUnload = true
 Stop()
 ;END CODE
 EndFunction
