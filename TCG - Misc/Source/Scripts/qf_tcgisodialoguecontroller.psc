@@ -18,22 +18,15 @@ EndFunction
 ;BEGIN FRAGMENT Fragment_2
 Function Fragment_2()
 ;BEGIN CODE
-; Xal'atath presents
-
-; initialize TCGiSO Mod
-debug.trace(self + " TCGiSO INIT quest START")
-
-; NPCs no longer hate to evil vampires, if Dawnguard DLC are initialized
+; START Initialize TCGiSO Mod
 if !Game.GetPlayer().IsInFaction(DLC1PlayerVampireLordFaction) && Game.GetPlayer().IsInFaction(VampirePCFaction)
 Game.GetPlayer().RemoveFromFaction(VampirePCFaction)
 Game.GetPlayer().SetAttackActorOnSight(false)
-
-int cfIndex = 0
-if (cfIndex < WerewolfHateFactions.GetSize()) && !Game.GetPlayer().IsInFaction(DLC1PlayerVampireLordFaction) && !Game.GetPlayer().IsInFaction(VampirePCFaction)
-(WerewolfHateFactions.GetAt(cfIndex) as Faction).SetPlayerEnemy(false)
-cfIndex += 1
-endif
-
+int INITIALIZATE = 0
+While (INITIALIZATE < WerewolfHateFactions.GetSize())
+(WerewolfHateFactions.GetAt(INITIALIZATE) as Faction).SetPlayerEnemy(false)
+INITIALIZATE += 1
+EndWhile
 endif
 
 ; add messages
@@ -84,7 +77,7 @@ CamillaLeotelliREF.MakePlayerFriend()
 T01.stop()
 Endif
 
-If DLC1VQ01MiscObjective.GetStageDone(200) && DLC1VQ01MiscObjective.GetStageDone(250) && DLC1RV10.GetStageDone(10)
+If DLC1VQ01MiscObjective.GetStageDone(200) && !DLC1VQ01MiscObjective.GetStageDone(250) && DLC1RV10.GetStageDone(10)
   DLC1VQ01MiscObjective.setStage(250)
 Endif
 
@@ -248,6 +241,19 @@ CWSoldierNonCommanderVoiceTypes.AddForm(FemaleYoungEager)
 CWSoldierNonCommanderVoiceTypes.AddForm(FemaleShrill)
 CWSoldierNonCommanderVoiceTypes.AddForm(FemaleUniqueMirabelleErvine)
 CWSoldierNonCommanderVoiceTypes.AddForm(FemaleElfHaughty)
+CWSoldierVoiceTypes.AddForm(MaleElfHaughty)
+CWSoldierVoiceTypes.AddForm(MaleArgonian)
+CWSoldierVoiceTypes.AddForm(MaleDarkElf)
+CWSoldierVoiceTypes.AddForm(FemaleDarkElf)
+CWSoldierVoiceTypes.AddForm(FemaleUniqueKarliah)
+CWSoldierVoiceTypes.AddForm(FemaleUniqueVex)
+CWSoldierVoiceTypes.AddForm(FemaleArgonian)
+CWSoldierVoiceTypes.AddForm(FemaleCondescending)
+CWSoldierVoiceTypes.AddForm(FemaleSultry)
+CWSoldierVoiceTypes.AddForm(FemaleYoungEager)
+CWSoldierVoiceTypes.AddForm(FemaleShrill)
+CWSoldierVoiceTypes.AddForm(FemaleUniqueMirabelleErvine)
+CWSoldierVoiceTypes.AddForm(FemaleElfHaughty)
 
 ;Races
 ;Breton
@@ -278,11 +284,60 @@ VoicesPlayer.AddForm(FemaleCommander)
 VoicesPlayer.AddForm(MaleDrunk)
 VoicesPlayer.AddForm(FemaleShrill)
 
+VoicePowerVoicesList.AddForm(MaleUniqueMercerFrey)
+VoicePowerVoicesList.AddForm(FemaleUniqueMirabelleErvine)
+VoicePowerVoicesList.AddForm(MaleUniqueBrynjolf)
+VoicePowerVoicesList.AddForm(FemaleUniqueMaven)
+VoicePowerVoicesList.AddForm(MaleCommoner)
+VoicePowerVoicesList.AddForm(FemaleCommoner)
+VoicePowerVoicesList.AddForm(MaleDarkElf)
+VoicePowerVoicesList.AddForm(FemaleDarkElf)
+VoicePowerVoicesList.AddForm(MaleSlyCynical)
+VoicePowerVoicesList.AddForm(FemaleCondescending)
+VoicePowerVoicesList.AddForm(MaleCommander)
+VoicePowerVoicesList.AddForm(FemaleCommander)
+VoicePowerVoicesList.AddForm(MaleDrunk)
+VoicePowerVoicesList.AddForm(FemaleShrill)
+VoicePowerVoicesListNoDraugr.AddForm(MaleUniqueMercerFrey)
+VoicePowerVoicesListNoDraugr.AddForm(FemaleUniqueMirabelleErvine)
+VoicePowerVoicesListNoDraugr.AddForm(MaleUniqueBrynjolf)
+VoicePowerVoicesListNoDraugr.AddForm(FemaleUniqueMaven)
+VoicePowerVoicesListNoDraugr.AddForm(MaleCommoner)
+VoicePowerVoicesListNoDraugr.AddForm(FemaleCommoner)
+VoicePowerVoicesListNoDraugr.AddForm(MaleDarkElf)
+VoicePowerVoicesListNoDraugr.AddForm(FemaleDarkElf)
+VoicePowerVoicesListNoDraugr.AddForm(MaleSlyCynical)
+VoicePowerVoicesListNoDraugr.AddForm(FemaleCondescending)
+VoicePowerVoicesListNoDraugr.AddForm(MaleCommander)
+VoicePowerVoicesListNoDraugr.AddForm(FemaleCommander)
+VoicePowerVoicesListNoDraugr.AddForm(MaleDrunk)
+VoicePowerVoicesListNoDraugr.AddForm(FemaleShrill)
+VoicePowerVoicesListwithTsun.AddForm(MaleUniqueMercerFrey)
+VoicePowerVoicesListwithTsun.AddForm(FemaleUniqueMirabelleErvine)
+VoicePowerVoicesListwithTsun.AddForm(MaleUniqueBrynjolf)
+VoicePowerVoicesListwithTsun.AddForm(FemaleUniqueMaven)
+VoicePowerVoicesListwithTsun.AddForm(MaleCommoner)
+VoicePowerVoicesListwithTsun.AddForm(FemaleCommoner)
+VoicePowerVoicesListwithTsun.AddForm(MaleDarkElf)
+VoicePowerVoicesListwithTsun.AddForm(FemaleDarkElf)
+VoicePowerVoicesListwithTsun.AddForm(MaleSlyCynical)
+VoicePowerVoicesListwithTsun.AddForm(FemaleCondescending)
+VoicePowerVoicesListwithTsun.AddForm(MaleCommander)
+VoicePowerVoicesListwithTsun.AddForm(FemaleCommander)
+VoicePowerVoicesListwithTsun.AddForm(MaleDrunk)
+VoicePowerVoicesListwithTsun.AddForm(FemaleShrill)
+
 ;add Spells
 TrapGasMagicDrawn.AddForm(MGRArnielSpell)
 
 ;Dawnguard DLC
 ;add voice types
+VoicePowerVoicesList.AddForm(DLC1MaleVampire)
+VoicePowerVoicesList.AddForm(DLC1FemaleVampire)
+VoicePowerVoicesListNoDraugr.AddForm(DLC1MaleVampire)
+VoicePowerVoicesListNoDraugr.AddForm(DLC1FemaleVampire)
+VoicePowerVoicesListwithTsun.AddForm(DLC1MaleVampire)
+VoicePowerVoicesListwithTsun.AddForm(DLC1FemaleVampire)
 dunMarkarthWizard_VoicetypeList.AddForm(DLC1FemaleUniqueValerica)
 dunMarkarthWizard_VoicetypeList.AddForm(DLC1MaleUniqueHarkon)
 dunMarkarthWizard_VoicetypeList.AddForm(DLC1SeranaVoice)
@@ -321,12 +376,20 @@ CWSoldierNonCommanderVoiceTypes.AddForm(DLC1FemaleUniqueFura)
 CWSoldierNonCommanderVoiceTypes.AddForm(DLC1FemaleUniqueValerica)
 CWSoldierNonCommanderVoiceTypes.AddForm(DLC1MaleUniqueFlorentius)
 CWSoldierNonCommanderVoiceTypes.AddForm(DLC1MaleUniqueIsran)
+CWSoldierVoiceTypes.AddForm(DLC1SeranaVoice)
+CWSoldierVoiceTypes.AddForm(DLC1FemaleVampire)
+CWSoldierVoiceTypes.AddForm(DLC1FemaleUniqueFura)
+CWSoldierVoiceTypes.AddForm(DLC1FemaleUniqueValerica)
+CWSoldierVoiceTypes.AddForm(DLC1MaleUniqueFlorentius)
+CWSoldierVoiceTypes.AddForm(DLC1MaleUniqueIsran)
 VoicesPlayer.AddForm(DLC1MaleVampire)
 VoicesPlayer.AddForm(DLC1FemaleVampire)
 FavorGenericVoiceTypes.AddForm(DLC1FemaleVampire)
 VoicesBrawling.AddForm(DLC1FemaleVampire)
 VoicesNPCs.AddForm(DLC1FemaleVampire)
 VoicesCommonCombatant.AddForm(DLC1FemaleVampire)
+CWFieldCOVoiceTypes.AddForm(DLC1FemaleVampire)
+CWFieldCOVoiceTypes.AddForm(DLC1MaleVampire)
 
 ;Radiant High Profile
 DLC1RadiantHighProfileFactions.AddForm(VampireFaction)
@@ -353,8 +416,8 @@ BYOHVoicesNonUnique.AddForm(DLC1MaleVampire)
 BYOHVoicesNonUnique.AddForm(DLC1FemaleVampire)
 
 ;Dragonborn DLC
-DLC2VoicesNonUnique.AddForm(DLC1MaleVampire)
-DLC2VoicesNonUnique.AddForm(DLC1FemaleVampire)
+DLC2VoiceTypesNonUnique.AddForm(DLC1MaleVampire)
+DLC2VoiceTypesNonUnique.AddForm(DLC1FemaleVampire)
 DLC2VoiceTypesNonUniquePlusFrea.AddForm(DLC1MaleVampire)
 DLC2VoiceTypesNonUniquePlusFrea.AddForm(DLC1FemaleVampire)
 DLC2VoiceTypesNonUniquePlusRiekling.AddForm(DLC1MaleVampire)
@@ -371,6 +434,7 @@ DLC1VampireHateFactions.AddForm(DLC1DawnguardCrimeFaction)
 ;Set allies/friend to factions
 
 ;Vanilla (Base Game)
+DragonFaction.SetAlly(DraugrFaction, true, true)
 SprigganFaction.SetAlly(SprigganFaction)
 SprigganFaction.SetAlly(SpiderFaction)
 MarkarthTempleofDibellaFaction.SetAlly(MarkarthTempleofDibellaFaction)
@@ -379,7 +443,6 @@ TownHalfMoonMillFaction.SetAlly(FemaleVampiresFaction)
 HalfMoonMillFaction.SetAlly(TownHalfMoonMillFaction)
 HalfMoonMillFaction.SetAlly(HalfMoonMillFaction)
 HalfMoonMillFaction.SetAlly(FemaleVampiresFaction)
-MolagBalsVampiresFaction.SetAlly(DA10VampireFaction)
 MolagBalsVampiresFaction.SetAlly(VampireFaction, true, true)
 TownRiftenFaction.SetAlly(RiftenSkoomaDealerFactionFriend, true, true)
 dunMarkarthWizard_SecureAreaFaction.SetAlly(dunMarkarthWizard_SecureAreaFaction)
@@ -408,22 +471,15 @@ DLC1DawnguardThalmorFaction.SetAlly(DLC1HunterAgentsFaction)
 DLC1RadiantVampireBanditNecroAllys.SetAlly(ForswornFaction)
 DLC1RadiantHunterBanditNecroVampAllys.SetAlly(ForswornFaction)
 DLC1DawnguardPatrolFaction.SetAlly(DLC1HunterFaction)
-DLC1DawnguardPatrolFaction.SetAlly(DLC1HunterAgentsFaction)
 DLC1DawnguardPatrolFaction.SetAlly(VigilantOfStendarrFaction)
 DLC1DawnguardPatrolFaction.SetAlly(HunterFaction)
-DLC1VampirePatrolFaction.SetAlly(FemaleVampiresFaction)
 DLC1VampirePatrolFaction.SetAlly(VampireFaction)
 DLC1VampirePatrolFaction.SetAlly(DLC1VampireFaction)
-DLC1VampirePatrolFaction.SetAlly(DLC1VampireAgentsFaction)
 DLC1VampirePatrolFaction.SetAlly(DLC1PlayerVampireLordFaction)
-DLC1VampirePatrolFaction.SetAlly(DLC1VolkiharExteriorGuardFaction)
 MolagBalsVampiresFaction.SetAlly(DLC1VampireFaction, true, true)
-MolagBalsVampiresFaction.SetAlly(DLC1VampireAgentsFaction, true, true)
 HircineFightersFaction.SetAlly(DLC1HunterFaction, true, true)
-HircineFightersFaction.SetAlly(DLC1HunterAgentsFaction, true, true)
 DLC1VampireFaction.SetAlly(RiftenSkoomaDealerFactionFriend, true, true)
 DLC1HunterDisguisedFaction.SetAlly(DLC1HunterFaction)
-DLC1HunterDisguisedFaction.SetAlly(DLC1HunterAgentsFaction)
 DLC1HunterFaction.SetAlly(VigilantOfStendarrFaction)
 DLC1HunterAgentsFaction.SetAlly(DLC1HunterFaction)
 DLC1HunterAgentsFaction.SetAlly(VigilantOfStendarrFaction)
@@ -447,17 +503,60 @@ DLC1RV07CoffinOwnerFaction.SetAlly(DLC1RV07CoffinOwnerFaction)
 MQ302CouncilFaction.SetAlly(DLC1VampireFactionNPC, true, true)
 MQ302CouncilFaction.SetAlly(DLC1HunterFactionNPC, true, true)
 
+CompanionsFaction.SetAlly(DLC1DefendersByVolkiharClanVampiresAttacksFaction)
+CrimeFactionEastmarch.SetAlly(DLC1DefendersByVolkiharClanVampiresAttacksFaction)
+CrimeFactionFalkreath.SetAlly(DLC1DefendersByVolkiharClanVampiresAttacksFaction)
+CrimeFactionHaafingar.SetAlly(DLC1DefendersByVolkiharClanVampiresAttacksFaction)
+CrimeFactionHjaalmarch.SetAlly(DLC1DefendersByVolkiharClanVampiresAttacksFaction)
+CrimeFactionPale.SetAlly(DLC1DefendersByVolkiharClanVampiresAttacksFaction)
+CrimeFactionReach.SetAlly(DLC1DefendersByVolkiharClanVampiresAttacksFaction)
+CrimeFactionRift.SetAlly(DLC1DefendersByVolkiharClanVampiresAttacksFaction)
+CrimeFactionWhiterun.SetAlly(DLC1DefendersByVolkiharClanVampiresAttacksFaction)
+CrimeFactionWinterhold.SetAlly(DLC1DefendersByVolkiharClanVampiresAttacksFaction)
+IsGuardFaction.SetAlly(DLC1DefendersByVolkiharClanVampiresAttacksFaction)
+ThievesGuildFaction.SetAlly(DLC1DefendersByVolkiharClanVampiresAttacksFaction)
+DLC1HunterFaction.SetAlly(DLC1DefendersByVolkiharClanVampiresAttacksFaction)
+VampireHuntersFaction.SetAlly(DLC1HunterFaction)
+
 ;Hearthfire DLC
+BYOHHunterFaction.SetAlly(DLC1HunterFaction)
 BYOHVampireFaction.SetAlly(VampireFaction)
 BYOHVampireFaction.SetAlly(VampireThrallFaction, true, true)
+BYOHVampireFaction.SetAlly(dunPrisonerFaction, true, true)
+BYOHHunterFaction.SetAlly(dunPrisonerFaction, true, true)
 BYOHBanditFaction.SetAlly(BanditFaction)
+BYOHBanditFaction.SetAlly(dunPrisonerFaction, true, true)
+DLC1VampireCompanionFaction.SetAlly(BYOHVampireFaction)
+VampireFriendFaction.SetAlly(BYOHVampireFaction, true, true)
 
 ;Dragonborn DLC
+DLC1VampireCompanionFaction.SetAlly(DLC2VampireFaction)
 VampireFaction.SetAlly(DLC2VampireFaction)
-BYOHVampireFaction.SetAlly(DLC2VampireFaction)
+VampireFriendFaction.SetAlly(DLC2VampireFaction, true, true)
 DLC2VampireFaction.SetAlly(VampireThrallFaction, true, true)
 HircineFightersFaction.SetAlly(DLC2HunterFaction, true, true)
-MolagBalsVampiresFaction.SetAlly(DLC2VampireFaction, true, true)
+DLC2CrimeRavenRockFaction.SetAlly(DLC1DefendersByDawnguardAttacksFaction)
+DLC2SkaalVillageCitizenFaction.SetAlly(DLC1DefendersByDawnguardAttacksFaction)
+DLC2ThirskNordCrimeFaction.SetAlly(DLC1DefendersByDawnguardAttacksFaction)
+DLC2CrimeRavenRockFaction.SetAlly(DLC1DefendersByVolkiharClanVampiresAttacksFaction)
+DLC2SkaalVillageCitizenFaction.SetAlly(DLC1DefendersByVolkiharClanVampiresAttacksFaction)
+DLC2ThirskNordCrimeFaction.SetAlly(DLC1DefendersByVolkiharClanVampiresAttacksFaction)
+
+; add creatures
+
+;Vanilla Game
+LCharVampire.AddForm(TCGiSOLCharVampire08, 72)
+LCharVampire.AddForm(TCGiSOLCharVampire09, 84)
+LCharVampire.AddForm(TCGiSOLCharVampire10, 96)
+LCharVampireBoss.AddForm(TCGiSOSubCharVampireBoss08, 77)
+LCharVampireBoss.AddForm(TCGiSOSubCharVampireBoss09, 89)
+LCharVampireBoss.AddForm(TCGiSOSubCharVampireBoss10, 101)
+
+;Dawnguard DLC
+
+;Hearthfires DLC
+
+;DragonBorn DLC
 
 ;Set enemy/neutral to factions
 
@@ -471,10 +570,13 @@ DragonFaction.SetEnemy(SilverHandFaction)
 DragonFaction.SetEnemy(playerfaction)
 DragonFaction.SetEnemy(banditfaction)
 DragonFaction.SetEnemy(vampirefaction)
-DragonFaction.SetEnemy(dragurfaction)
+DragonFaction.SetEnemy(ForswornFaction)
 DragonFaction.SetEnemy(WarlockFaction)
 DragonFaction.SetEnemy(NecromancerFaction)
 DragonFaction.SetEnemy(ThalmorFaction)
+DragonFaction.SetEnemy(GiantFaction)
+DragonFaction.SetEnemy(IsGuardFaction)
+DragonFaction.SetEnemy(CaravanGuard)
 MolagBalsVampiresFaction.SetEnemy(CompanionsFaction)
 MolagBalsVampiresFaction.SetEnemy(HunterFaction)
 DA06YamarzCombatFaction.setenemy(playerfaction)
@@ -529,6 +631,10 @@ CWImperialFactionNPC.SetEnemy(dragonfaction)
 CWSonsFactionNPC.SetEnemy(dragonfaction)
 HircineFightersFaction.SetEnemy(VampireFaction)
 MQ302CouncilFaction.SetEnemy(PlayerFaction, true, true)
+VampireHuntersFaction.SetEnemy(VampireFaction)
+VampireHuntersFaction.SetEnemy(VampirePCFaction)
+VampireHuntersFaction.SetEnemy(BanditFaction, true, true)
+VampireHuntersFaction.SetEnemy(VampireThrallFaction, true, true)
 
 ;Dawnguard DLC
 DragonFaction.SetEnemy(DLC1HunterFactionNPC)
@@ -546,7 +652,6 @@ DLC1DawnguardPatrolFaction.SetEnemy(WIThugFaction)
 DLC1DawnguardPatrolFaction.SetEnemy(DLC1_WESC09Faction)
 DLC1DawnguardPatrolFaction.SetEnemy(DLC2CultistFaction)
 DLC1DawnguardPatrolFaction.SetEnemy(DLC1VampireFaction)
-DLC1DawnguardPatrolFaction.SetEnemy(DLC1VampireAgentsFaction)
 DLC1DawnguardPatrolFaction.SetEnemy(DLC1PlayerVampireLordFaction)
 DLC1DawnguardPatrolFaction.SetEnemy(VampireFaction)
 DLC1DawnguardPatrolFaction.SetEnemy(WEDL03Faction)
@@ -556,7 +661,6 @@ DLC1DawnguardPatrolFaction.SetEnemy(WEDL06ThugFaction)
 DLC1DawnguardPatrolFaction.SetEnemy(DaedraFaction)
 DLC1DawnguardPatrolFaction.SetEnemy(SkeletonFaction)
 DLC1DawnguardPatrolFaction.SetEnemy(NecromancerFaction)
-DLC1DawnguardPatrolFaction.SetEnemy(FemaleVampiresFaction)
 DLC1DawnguardPatrolFaction.SetEnemy(WispFaction)
 DLC1DawnguardPatrolFaction.SetEnemy(HagravenFaction)
 DLC1DawnguardPatrolFaction.SetEnemy(ghostFaction)
@@ -580,23 +684,22 @@ DLC1VampirePatrolFaction.SetEnemy(DLC2CultistFaction)
 DLC1VampirePatrolFaction.SetEnemy(VigilantOfStendarrFaction)
 DLC1VampirePatrolFaction.SetEnemy(DLC1HunterFaction)
 DLC1VampirePatrolFaction.SetEnemy(DLC1HunterAgentsFaction)
+DLC1HunterFaction.SetEnemy(PlayerFaction, true, true)
 DLC1HunterFaction.SetEnemy(VampireFaction)
 DLC1HunterFactionNPC.SetEnemy(DLC1_WESC09Faction)
 DLC1HunterFactionNPC.SetEnemy(HalfMoonMillFaction)
 DLC1HunterFactionNPC.SetEnemy(TownHalfMoonMillFaction)
 DLC1HunterFactionNPC.SetEnemy(WEDL03Faction)
 DLC1HunterFactionNPC.SetEnemy(WEDL05Faction)
-DLC1HunterAgentsFaction.SetEnemy(PlayerFaction)
 MolagBalsVampiresFaction.SetEnemy(DLC1HunterFaction)
-MolagBalsVampiresFaction.SetEnemy(DLC1HunterAgentsFaction)
 HircineFightersFaction.SetEnemy(DLC1VampireFaction)
-HircineFightersFaction.SetEnemy(DLC1VampireAgentsFaction)
 RiftenSkoomaDealerFactionEnemy.SetEnemy(DLC1VampireFaction)
 DLC1WEEnemyFaction.SetEnemy(PlayerFaction)
 DLC1WEEnemyFaction.SetEnemy(VampireFaction)
 DLC1WEEnemyFaction.SetEnemy(DLC1VampireFaction)
-DLC1DawnguardCrimeFaction.SetEnemy(WerewolfFaction)
+DLC1DawnguardCrimeFaction.SetEnemy(PlayerWerewolfFaction)
 DLC1DawnguardCrimeFaction.SetEnemy(VampirePCFaction)
+DLC1DawnguardCrimeFaction.SetEnemy(DLC1VampireCrimeFaction)
 DLC1DawnguardCrimeFaction.SetEnemy(DLC1PlayerVampireLordFaction)
 DLC1VampireFaction.SetEnemy(VigilantOfStendarrFaction)
 DLC1VampireFaction.SetEnemy(DLC1HarkonsCourtServants, true, true)
@@ -632,9 +735,26 @@ CrimeFactionImperial.SetEnemy(DLC1DawnguardEscapedCriminalFaction)
 CrimeFactionSons.SetEnemy(DLC1DawnguardEscapedCriminalFaction)
 DLC1VampireFaction.SetEnemy(DLC1DawnguardEscapedCriminalFaction)
 DLC1VampireIntroEnemyFaction.SetEnemy(DLC1VampireIntroEnemyFaction, true, true)
+TCGISOWERR03DawnguardFaction.SetEnemy(PlayerFaction)
+
+DLC1DefendersByVolkiharClanVampiresAttacksFaction.SetEnemy(PlayerFaction, true, true)
+
+CompanionsFaction.SetEnemy(DLC1VolkiharClanVampiresAttackersFaction)
+CrimeFactionEastmarch.SetEnemy(DLC1VolkiharClanVampiresAttackersFaction)
+CrimeFactionFalkreath.SetEnemy(DLC1VolkiharClanVampiresAttackersFaction)
+CrimeFactionHaafingar.SetEnemy(DLC1VolkiharClanVampiresAttackersFaction)
+CrimeFactionHjaalmarch.SetEnemy(DLC1VolkiharClanVampiresAttackersFaction)
+CrimeFactionPale.SetEnemy(DLC1VolkiharClanVampiresAttackersFaction)
+CrimeFactionReach.SetEnemy(DLC1VolkiharClanVampiresAttackersFaction)
+CrimeFactionRift.SetEnemy(DLC1VolkiharClanVampiresAttackersFaction)
+CrimeFactionWhiterun.SetEnemy(DLC1VolkiharClanVampiresAttackersFaction)
+CrimeFactionWinterhold.SetEnemy(DLC1VolkiharClanVampiresAttackersFaction)
+IsGuardFaction.SetEnemy(DLC1VolkiharClanVampiresAttackersFaction)
+ThievesGuildFaction.SetEnemy(DLC1VolkiharClanVampiresAttackersFaction)
+DLC1HunterFaction.SetEnemy(DLC1VolkiharClanVampiresAttackersFaction)
+VampireHuntersFaction.SetEnemy(DLC1VampireFaction)
 
 ;Hearthfire DLC
-BYOHBanditFaction.SetEnemy(PlayerFaction)
 
 ;Dragonborn DLC
 if DLC2CultistAmbush.GetStageDone(10) || DLC2CultistAmbush2.GetStageDone(10) || DLC2WE09.GetStageDone(10)
@@ -642,22 +762,28 @@ DLC2CultistFaction.SetEnemy(IsGuardFaction)
 else
 DLC2CultistFaction.SetEnemy(IsGuardFaction, true, true)
 endif
+DLC2CrimeRavenRockFaction.SetEnemy(DLC1DawnguardAttackersFaction)
+DLC2SkaalVillageCitizenFaction.SetEnemy(DLC1DawnguardAttackersFaction)
+DLC2ThirskNordCrimeFaction.SetEnemy(DLC1DawnguardAttackersFaction)
 DLC2CrimeRavenRockFaction.SetEnemy(DLC1DawnguardEscapedCriminalFaction)
 DLC2SkaalVillageCitizenFaction.SetEnemy(DLC1DawnguardEscapedCriminalFaction)
 DLC2ThirskNordCrimeFaction.SetEnemy(DLC1DawnguardEscapedCriminalFaction)
-DLC2CrimeRavenRockFaction.SetEnemy(WerewolfFaction)
-DLC2SkaalVillageCitizenFaction.SetEnemy(WerewolfFaction)
+DLC2CrimeRavenRockFaction.SetEnemy(PlayerWerewolfFaction)
+DLC2SkaalVillageCitizenFaction.SetEnemy(PlayerWerewolfFaction)
 DLC2SkaalVillageCitizenFaction.SetEnemy(VampirePCFaction)
 DLC2CrimeRavenRockFaction.SetEnemy(VampirePCFaction)
 DLC2ThirskNordCrimeFaction.SetEnemy(VampirePCFaction)
 DLC2CrimeRavenRockFaction.SetEnemy(DLC1PlayerVampireLordFaction)
 DLC2SkaalVillageCitizenFaction.SetEnemy(DLC1PlayerVampireLordFaction)
 DLC2ThirskNordCrimeFaction.SetEnemy(DLC1PlayerVampireLordFaction)
-DLC2_WESC01VampireFaction.SetEnemy(DLC2CrimeRavenRockFaction)
-DLC2_WESC01VampireFaction.SetEnemy(PlayerFaction)
+TCGISO_WESC10VampireFaction.SetEnemy(DLC2CrimeRavenRockFaction)
+TCGISO_WESC10VampireFaction.SetEnemy(PlayerFaction)
 MolagBalsVampiresFaction.SetEnemy(DLC2HunterFaction)
 DLC2CultistFaction.SetEnemy(DLC1HunterFactionNPC)
 DLC2CultistFaction.SetEnemy(DLC1VampireFactionNPC)
+DLC2CrimeRavenRockFaction.SetEnemy(DLC1VolkiharClanVampiresAttackersFaction)
+DLC2SkaalVillageCitizenFaction.SetEnemy(DLC1VolkiharClanVampiresAttackersFaction)
+DLC2ThirskNordCrimeFaction.SetEnemy(DLC1VolkiharClanVampiresAttackersFaction)
 
 ; Force a call to the cross-plugin script to make sure everything works immediately.
 (Alias_Player as TCGInitLoad).OnPlayerLoadGame()
@@ -768,6 +894,7 @@ Faction Property DunAlftandSullaHostileFaction Auto
 Faction Property DunAlftandUmanaHostileFaction Auto 
 Faction Property MS02GrisvarEnemyFaction Auto  
 Faction Property PlayerFaction Auto  
+Faction Property PlayerWerewolfFaction Auto  
 Faction Property HunterFaction Auto  
 Faction Property WerewolfFaction Auto  
 Faction Property VampireThrallFaction Auto
@@ -813,7 +940,7 @@ Faction Property VampireFaction Auto
 Faction Property TownRiftenFaction Auto
 Faction Property RiftenSkoomaDealerFactionFriend Auto
 Faction Property RiftenSkoomaDealerFactionEnemy Auto
-Faction Property DragurFaction Auto
+Faction Property DraugrFaction Auto
 Faction Property WarlockFaction Auto
 Faction Property NecromancerFaction Auto
 Faction Property ThalmorFaction Auto
@@ -837,6 +964,8 @@ Faction Property WEDL06LutreshFaction  Auto
 Faction Property WEDL06ThugFaction  Auto
 Faction Property MS01WeylinBeserk Auto  
 Faction Property DB09TowerFaction Auto  
+Faction Property dunPrisonerFaction Auto  
+Faction Property VampireHuntersFaction Auto
 Keyword Property Vampire Auto
 Formlist Property RiftenMeaderyLockList Auto
 Formlist Property RiftenFisheryLockList Auto
@@ -882,6 +1011,10 @@ Formlist Property CWCitizenAggressiveVoiceTypes Auto
 Formlist Property MorthalHighmoonHallLockList Auto  
 Formlist Property TutorialBlacksmithList Auto  
 Formlist Property WerewolfAlarmists Auto  
+Formlist Property VoicePowerVoicesList Auto  
+Formlist Property VoicePowerVoicesListNoDraugr Auto  
+Formlist Property VoicePowerVoicesListwithTsun Auto  
+Formlist Property CWFieldCOVoiceTypes Auto  
 Outfit Property VampireOutfit  Auto  
 Quest Property SolitudeOpening  Auto  
 Quest Property dunAlftandQST Auto  
@@ -956,8 +1089,16 @@ VoiceType Property FemaleOldKindly  Auto
 VoiceType Property FemaleOrc  Auto  
 VoiceType Property FemaleSultry  Auto  
 VoiceType Property FemaleYoungEager  Auto  
-
 Spell Property MGRArnielSpell  Auto  
+LeveledActor Property LCharVampire  Auto
+LeveledActor Property TCGiSOLCharVampire08  Auto
+LeveledActor Property TCGiSOLCharVampire09  Auto
+LeveledActor Property TCGiSOLCharVampire10  Auto  
+LeveledActor Property LCharVampireBoss  Auto
+LeveledActor Property TCGiSOSubCharVampireBoss08  Auto
+LeveledActor Property TCGiSOSubCharVampireBoss09  Auto
+LeveledActor Property TCGiSOSubCharVampireBoss10  Auto  
+
 
 ;Dawnguard DLC
 VoiceType Property DLC1MaleUniqueFlorentius  Auto  
@@ -1006,6 +1147,9 @@ Faction Property DLC1VampirePatrolFaction  Auto
 Faction Property DLC1VolkiharExteriorGuardFaction  Auto
 Faction Property DLC1RadiantHunterBanditNecroVampAllys  Auto
 Faction Property DLC1RadiantVampireBanditNecroAllys  Auto
+Faction Property DLC1DefendersByVolkiharClanVampiresAttacksFaction  Auto  
+Faction Property DLC1VolkiharClanVampiresAttackersFaction  Auto  
+Faction Property TCGISOWERR03DawnguardFaction  Auto  
 Formlist Property DLC1VampireHateFactions Auto  
 Formlist Property DLC1VoicesNonUnique Auto  
 Formlist Property DLC1RadiantHighProfileFactions Auto  
@@ -1034,13 +1178,14 @@ FormList Property VoicesMarriageAdoptionArrogant auto
 FormList Property VoicesMarriageAdoptionRough auto
 Formlist Property BYOHVoicesNonUnique Auto  
 Faction Property BYOHVampireFaction  Auto  
+Faction Property BYOHHunterFaction  Auto  
 Faction Property BYOHBanditFaction  Auto  
 
 ;Dragonborn DLC
-Formlist Property DLC2VoicesNonUnique Auto  
+Formlist Property DLC2VoiceTypesNonUnique Auto  
 Formlist Property DLC2VoiceTypesNonUniquePlusFrea Auto  
 Formlist Property DLC2VoiceTypesNonUniquePlusRiekling Auto  
-Faction Property DLC2_WESC01VampireFaction Auto  
+Faction Property TCGISO_WESC10VampireFaction Auto  
 Faction Property DLC2dunFrostmoonWerewolvesFaction Auto  
 Faction Property DLC2CrimeRavenRockFaction Auto  
 Faction Property DLC2SkaalVillageCitizenFaction Auto  

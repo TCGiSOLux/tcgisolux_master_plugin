@@ -188,7 +188,7 @@ alias_Sorex.TryToMoveTo(alias_move1.GetReference())
 alias_Evette.TryToMoveTo(alias_move1.GetReference())
 alias_Svari.TryToMoveTo(alias_move2.GetReference())
 alias_Taarie.TryToMoveTo(alias_TaarieMarker.GetReference())
-SolitudeOpening.SetStage(200)
+(Game.GetFormFromFile(0x000B2FD9, "Skyrim.esm") as Quest).SetStage(200)
 alias_Una.TryToMoveTo(alias_move2.GetReference())
 alias_Minette.TryToMoveTo(alias_move2.GetReference())
 alias_Silana.TryToMoveTo(alias_move2.GetReference())
@@ -253,7 +253,6 @@ EndFunction
 
 ;END FRAGMENT CODE - Do not edit anything between this and the begin comment
 Scene Property MS05KingOlafsFestival_Scene  Auto  
-Quest Property SolitudeOpening  Auto  
 Quest Property MS05  Auto  
 Spell Property MPSFireWallBase  Auto  
 Quest Property BardSongs  Auto  

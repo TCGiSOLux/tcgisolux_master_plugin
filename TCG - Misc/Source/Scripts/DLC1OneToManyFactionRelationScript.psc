@@ -27,6 +27,12 @@ Event OnInit()
 
 EndEvent
 
+Event OnPlayerLoadGame()
+
+	ProcessArrays()
+
+EndEvent
+
 Function ProcessArrays()
 	int currentElement = 0
    	while (currentElement < AllyFactions.Length)

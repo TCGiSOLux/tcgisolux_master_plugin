@@ -33,14 +33,15 @@ Function MoveAndEnableAttackersToFathestSpawnPointAlias()
 	Location MarkarthLocation = Game.GetFormFromFile( 0x00018A59, "Skyrim.esm" ) as Location
 	Quest MS05 = Game.GetFormFromFile( 0x00053511, "Skyrim.esm" ) as Quest
 	Quest MS11 = Game.GetFormFromFile( 0x0001F7A3, "Skyrim.esm" ) as Quest
+	Quest ErdisBlossoming = Game.GetFormFromFile( 0x00005900, "ladyizdvorca.esp" ) as Quest
 	Quest DB01 = Game.GetFormFromFile( 0x0001EA50, "Skyrim.esm" ) as Quest
 	Quest MS01 = Game.GetFormFromFile( 0x00018B4B, "Skyrim.esm" ) as Quest
 	Quest MS02 = Game.GetFormFromFile( 0x00040a5e, "Skyrim.esm" ) as Quest
 	Quest SolitudeOpening = Game.GetFormFromFile( 0x000B2FD9, "Skyrim.esm" ) as Quest
 	Quest RelationshipMarriageWedding = Game.GetFormFromFile( 0x0007404E, "Skyrim.esm" ) as Quest
 	Quest MS01IntroWorldScene = Game.GetFormFromFile( 0x000AF75F, "Skyrim.esm" ) as Quest
-	Quest MS01GuardScene = Game.GetFormFromFile( 0x000D66F2, "Skyrim.esm" ) as Quest
-	Quest MS01ForswornScene = Game.GetFormFromFile( 0x000D6710, "Skyrim.esm" ) as Quest
+	Quest MS01GuardThreatenScene = Game.GetFormFromFile( 0x000D66F2, "Skyrim.esm" ) as Quest
+	Quest MS01ForswornThreatenScene = Game.GetFormFromFile( 0x000D6710, "Skyrim.esm" ) as Quest
 	Quest MS01Ambush = Game.GetFormFromFile( 0x000210CD, "Skyrim.esm" ) as Quest
 	Quest MS08Argue = Game.GetFormFromFile( 0x00055BFD, "Skyrim.esm" ) as Quest
 	Quest DialogueWhiterun = Game.GetFormFromFile( 0x000270A4, "Skyrim.esm" ) as Quest
@@ -67,6 +68,10 @@ Function MoveAndEnableAttackersToFathestSpawnPointAlias()
 			DLC1EclipseAttackGuardHellos.SetValue(0)
 			StopQuest = True
 		EndIf
+		if( ErdisBlossoming.GetStage() >= 50 && ErdisBlossoming.Getstage() < 100 )
+			DLC1EclipseAttackGuardHellos.SetValue(0)
+			StopQuest = true
+		endif
 		if( MS05.GetStage() >= 150 && MS05.Getstage() < 300 )
 			DLC1EclipseAttackGuardHellos.SetValue(0)
 			StopQuest = true
@@ -80,15 +85,15 @@ Function MoveAndEnableAttackersToFathestSpawnPointAlias()
 			DLC1EclipseAttackGuardHellos.SetValue(0)
 			StopQuest = True
 		EndIf
-		if( MS01.GetStageDone(90) && !MS01.GetStageDone(95) )
+		if( MS01.GetStageDone(90) && !MS01.GetStageDone(100) )
 			DLC1EclipseAttackGuardHellos.SetValue(0)
 			StopQuest = True
 		EndIf
-		if( MS01GuardScene.IsRunning() )
+		if( MS01GuardThreatenScene.IsRunning() )
 			DLC1EclipseAttackGuardHellos.SetValue(0)
 			StopQuest = True
 		EndIf
-		if( MS01ForswornScene.IsRunning() )
+		if( MS01ForswornThreatenScene.IsRunning() )
 			DLC1EclipseAttackGuardHellos.SetValue(0)
 			StopQuest = True
 		EndIf
@@ -101,17 +106,17 @@ Function MoveAndEnableAttackersToFathestSpawnPointAlias()
 			StopQuest = True
 		EndIf
 	ElseIf( AttackLoc == RiftenLocation )
-		if( RelationshipMarriageWedding.GetStage() >= 10 && RelationshipMarriageWedding.GetStage() < 100 )
+		if( RelationshipMarriageWedding.GetStage() >= 10 && RelationshipMarriageWedding.GetStage() < 1000 )
 			DLC1EclipseAttackGuardHellos.SetValue(0)
 			StopQuest = true
 		endif
 	ElseIf( AttackLoc == WhiterunLocation )
-		if( MS08Argue.IsRunning() && DialogueWhiterun.Getstage() < 39 )
+		if( MS08Argue.IsRunning() && DialogueWhiterun.Getstage() < 40 )
 			DLC1EclipseAttackGuardHellos.SetValue(0)
 			StopQuest = true
 		endif
 	ElseIf( AttackLoc == MorthalLocation )
-		if( pMS14.GetStageDone(95) && !pMS14.GetStageDone(97) )
+		if( pMS14.Getstage() < 100 )
 			DLC1EclipseAttackGuardHellos.SetValue(0)
 			StopQuest = true
 		endif

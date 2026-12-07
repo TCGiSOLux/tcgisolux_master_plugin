@@ -218,6 +218,25 @@ Function PlayerChangedLocationCompleteChange()
 	CompleteChange(NewVampire11)
 	CompleteChange(NewVampire12)
 	CompleteChange(NewVampire13)
+	CompleteChange(NewVampire14)
+	CompleteChange(NewVampire15)
+	CompleteChange(NewVampire16)
+	CompleteChange(NewVampire17)
+	CompleteChange(NewVampire18)
+	CompleteChange(NewVampire19)
+	CompleteChange(NewVampire20)
+	CompleteChange(NewVampire21)
+	CompleteChange(NewVampire22)
+	CompleteChange(NewVampire23)
+	CompleteChange(NewVampire24)
+	CompleteChange(NewVampire25)
+	CompleteChange(NewVampire26)
+	CompleteChange(NewVampire27)
+	CompleteChange(NewVampire28)
+	CompleteChange(NewVampire29)
+	CompleteChange(NewVampire30)
+;	CompleteChange(NewVampire31)
+;	CompleteChange(NewVampire32)
 EndFunction
 
 
@@ -251,6 +270,40 @@ ReferenceAlias Function GetNextAlias()
 		ReferenceAliasToReturn = NewVampire12
 	elseif NewVampire13.GetReference() == false
 		ReferenceAliasToReturn = NewVampire13
+	elseif NewVampire14.GetReference() == false
+		ReferenceAliasToReturn = NewVampire14
+	elseif NewVampire15.GetReference() == false
+		ReferenceAliasToReturn = NewVampire15
+	elseif NewVampire16.GetReference() == false
+		ReferenceAliasToReturn = NewVampire16
+	elseif NewVampire17.GetReference() == false
+		ReferenceAliasToReturn = NewVampire17
+	elseif NewVampire18.GetReference() == false
+		ReferenceAliasToReturn = NewVampire18
+	elseif NewVampire19.GetReference() == false
+		ReferenceAliasToReturn = NewVampire19
+	elseif NewVampire20.GetReference() == false
+		ReferenceAliasToReturn = NewVampire20
+	elseif NewVampire21.GetReference() == false
+		ReferenceAliasToReturn = NewVampire21 
+	elseif NewVampire22.GetReference() == false
+		ReferenceAliasToReturn = NewVampire22
+	elseif NewVampire23.GetReference() == false
+		ReferenceAliasToReturn = NewVampire23
+	elseif NewVampire24.GetReference() == false
+		ReferenceAliasToReturn = NewVampire24
+	elseif NewVampire25.GetReference() == false
+		ReferenceAliasToReturn = NewVampire25
+	elseif NewVampire26.GetReference() == false
+		ReferenceAliasToReturn = NewVampire26
+	elseif NewVampire27.GetReference() == false
+		ReferenceAliasToReturn = NewVampire27
+	elseif NewVampire28.GetReference() == false
+		ReferenceAliasToReturn = NewVampire28
+	elseif NewVampire29.GetReference() == false
+		ReferenceAliasToReturn = NewVampire29
+	elseif NewVampire30.GetReference() == false
+		ReferenceAliasToReturn = NewVampire30
 	else
 		;Debug.Trace(self + "WARNING: GetNextAlias() couldn't find an empty alias", 2)
 	endif

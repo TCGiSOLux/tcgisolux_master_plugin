@@ -3,7 +3,7 @@ Scriptname DLC1VLCrimeScript extends Actor
 Event OnHit(ObjectReference Attacker, Form AttackSource, Projectile AttackProjectile, bool abPowerAttack, bool abSneakAttack, \
   bool abBashAttack, bool abHitBlocked)
 
-	if( Attacker == Game.GetPlayer() )
+	if( self.isinfaction(dlc1vampirefaction) && Attacker == Game.GetPlayer() )
 	Faction DLC1VampireCrimeFaction = Game.GetFormFromFile(0x00017F71, "Dawnguard.esm") as Faction
 	Faction PlayerWerewolfFaction = Game.GetFormFromFile(0x00091822, "Skyrim.esm") as Faction
 	Race WerewolfBeastRace = Game.GetFormFromFile(0x000CDD84, "Skyrim.esm") as Race

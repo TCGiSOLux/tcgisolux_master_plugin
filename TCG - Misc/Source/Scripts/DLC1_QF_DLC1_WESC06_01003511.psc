@@ -175,13 +175,13 @@ Function Fragment_2()
 ;Player reached to Center Marker.
 ;Debug.Trace("Starting Dawnguard")
 Utility.Wait(10)
-if !getstagedone(10)
+if getstagedone(10) || (!Alias_Dawnguard.GetReference().Is3DLoaded())
+Stop()
+else
 Utility.Wait(10)
 ;Debug.Trace("Starting Vampires")
 Alias_Vampire01.GetReference().Enable()
 Alias_Vampire02.GetReference().Enable()
-else
-Stop()
 EndIf
 ;END CODE
 EndFunction

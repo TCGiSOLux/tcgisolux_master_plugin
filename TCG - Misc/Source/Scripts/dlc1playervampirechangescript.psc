@@ -16,6 +16,7 @@ Race Property VampireLordRace auto
 
 Faction Property PlayerVampireFaction auto
 ;Faction Property VampireFaction auto
+;Faction Property CompanionsFaction auto
 
 Message Property PlayerVampireExpirationWarning auto
 Message Property PlayerVampireFeedMessage auto
@@ -202,12 +203,11 @@ Function StartTracking()
     Game.SendWereWolfTransformation()
 
     ; make everyone hate you
-    Utility.Wait(2)
-    PlayerActor.SetAttackActorOnSight(true)
-
     Utility.Wait(5)
+;        PlayerActor.RemoveFromFaction(CompanionsFaction)
+    PlayerActor.SetAttackActorOnSight(true)
     PlayerActor.AddToFaction(PlayerVampireFaction)
-;    PlayerActor.AddToFaction(VampireFaction)
+    PlayerActor.AddToFaction(Game.GetFormFromFile(0x00027242, "Skyrim.esm") as Faction)
     int cfIndex = 0
     while (cfIndex < CrimeFactions.GetSize())
         ;Debug.Trace("VAMPIRE: Setting enemy flag on " + CrimeFactions.GetAt(cfIndex))
@@ -644,15 +644,15 @@ Function ActuallyShiftBackIfNecessary()
     ; all items previously equipped using the PopEquippedItems call.
     ; PlayerActor.EquipSpell(DLC1VampireChange, 2)	
 
-    ; odamlar endi sizdan nafratlanmaydi ¡X agar siz 4-bosqichdagi vampir bo'lmasangiz
-    ; O'ZGARISH ¡X agar vampirlar hukmdori bo'lmasangiz, hech kim sizdan nafratlanmaydi
+    ; odamlar endi sizdan nafratlanmaydi agar siz 4-bosqichdagi vampir bo'lmasangiz
+    ; O'ZGARISH agar vampirlar hukmdori bo'lmasangiz, hech kim sizdan nafratlanmaydi
 ;    if PlayerVampireQuest.VampireStatus < 4
         Faction HunterFactionMidwoodIsle = Game.GetFormFromFile(0x00148676, "Midwood Isle.esp") as Faction
         PlayerActor.SetAttackActorOnSight(false)
         HunterFaction.SetPlayerEnemy(false)
         HunterFactionMidwoodIsle.SetPlayerEnemy(false)
         PlayerActor.RemoveFromFaction(PlayerVampireFaction)
-;        PlayerActor.RemoveFromFaction(VampireFaction)
+        PlayerActor.RemoveFromFaction(Game.GetFormFromFile(0x00027242, "Skyrim.esm") as Faction)
         int cfIndex = 0
         while (cfIndex < CrimeFactions.GetSize())
             ;Debug.Trace("VAMPIRE: Removing enemy flag from " + CrimeFactions.GetAt(cfIndex))

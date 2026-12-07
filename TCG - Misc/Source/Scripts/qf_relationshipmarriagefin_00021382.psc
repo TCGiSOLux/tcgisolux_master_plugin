@@ -268,23 +268,13 @@ EndFunction
 ;END FRAGMENT
 
 ;END FRAGMENT CODE - Do not edit anything between this and the begin comment
-
 Faction Property PlayerMarriedFaction  Auto  
-
 Keyword Property SpouseBedKeyword  Auto  
-
 Faction Property CompanionsFaction  Auto  
-
 Faction Property CollegeofWinterholdFaction  Auto  
-
 Quest Property BYOHRelationshipAdoptionCWSiegeHandler Auto  
-
 Quest Property BYOHRelationshipAdoption  Auto  
-
 ReferenceAlias Property AdoptionSpouse  Auto  
-
 ReferenceAlias Property AdoptionCWSpouse  Auto  
-
 Quest Property RelationshipMarriage Auto ; USKP 2.0.4 - To restart marriage quest if spouse is dead.
-
 GlobalVariable property DLC1RV06DoOnce AUTO

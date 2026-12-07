@@ -117,9 +117,15 @@ Event OnLoad()
 	EndIf
 	
 	if KillOnLoad || DisintegrateOnLoad
+		if GetActorReference().isinfaction(Game.GetFormFromFile(0x000267E3, "Skyrim.esm") as Faction) || GetActorReference().isinfaction(Game.GetFormFromFile(0x000267EA, "Skyrim.esm") as Faction) || GetActorReference().isinfaction(Game.GetFormFromFile(0x0002816B, "Skyrim.esm") as Faction) || GetActorReference().isinfaction(Game.GetFormFromFile(0x0002816C, "Skyrim.esm") as Faction) || GetActorReference().isinfaction(Game.GetFormFromFile(0x0002816D, "Skyrim.esm") as Faction) || GetActorReference().isinfaction(Game.GetFormFromFile(0x0002816E, "Skyrim.esm") as Faction) || GetActorReference().isinfaction(Game.GetFormFromFile(0x0002816F, "Skyrim.esm") as Faction) || GetActorReference().isinfaction(Game.GetFormFromFile(0x00028170, "Skyrim.esm") as Faction) || GetActorReference().isinfaction(Game.GetFormFromFile(0x00028848, "Skyrim.esm") as Faction) || GetActorReference().isinfaction(Game.GetFormFromFile(0x00028849, "Skyrim.esm") as Faction) || GetActorReference().isinfaction(Game.GetFormFromFile(0x00029DB0, "Skyrim.esm") as Faction) || GetActorReference().isinfaction(Game.GetFormFromFile(0x000522B6, "Skyrim.esm") as Faction) || GetActorReference().isinfaction(Game.GetFormFromFile(0x00027242, "Skyrim.esm") as Faction) || GetActorReference().isinfaction(Game.GetFormFromFile(0x00003375, "Dawnguard.esm") as Faction) || GetActorReference().isinfaction(Game.GetFormFromFile(0x00003376, "Dawnguard.esm") as Faction) || GetActorReference().isinfaction(Game.GetFormFromFile(0x00018F9A, "Dragonborn.esm") as Faction) || GetActorReference().isinfaction(Game.GetFormFromFile(0x00018279, "Dragonborn.esm") as Faction) || GetActorReference().isinfaction(Game.GetFormFromFile(0x000B3292, "Skyrim.esm") as Faction) || GetActorReference().isinfaction(Game.GetFormFromFile(0x00017F71, "Dawnguard.esm") as Faction) || GetActorReference().isinfaction(Game.GetFormFromFile(0x000137BA, "Dawnguard.esm") as Faction) || GetActorReference().isinfaction(Game.GetFormFromFile(0x000007df, "TCGiSOLux Master Plugin Interior.esm") as Faction) || GetActorReference().isinfaction(Game.GetFormFromFile(0x0010E478, "Vernim Wood.esp") as Faction) || GetActorReference().isinfaction(Game.GetFormFromFile(0x0002EB13, "Skyrim.esm") as Faction) || GetActorReference().isinfaction(Game.GetFormFromFile(0x00018C4F, "Dawnguard.esm") as Faction)
 		GetActorReference().GetActorBase().SetEssential(false)
 		GetActorReference().GetActorBase().SetProtected(false)
 		GetActorReference().kill()
+		else
+		GetActorReference().GetActorBase().SetEssential(false)
+		GetActorReference().GetActorBase().SetProtected(false)
+		GetActorReference().kill(game.getplayer())
+		endif
 	EndIf
 	
 ; 	;debug.trace(self + "OnLoad()")

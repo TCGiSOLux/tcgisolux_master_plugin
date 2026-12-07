@@ -299,7 +299,7 @@ Game.AddAchievement(53)
 pVQ08ExtGargoyleParent.Disable(pVQ08ExtGargoyleParent)
 
 ;Quest Completed. Remove hostility for Volkihar Clan agents to Dawnguard. Keep hostility only if player are sided with the Vampires.
-if pDLC1PlayingVampireLine.GetValue() == 0
+if !pDLC1PlayingVampireLine.GetValue()
 DawnguardAgents.Stop()
 VampireAgents.Stop()
 endif
@@ -382,7 +382,7 @@ Alias_HarkonBattleMagicForm.TryToAddToFaction(DLC1dunHarkonBattleAllyFaction)
 Alias_HarkonBattleMagicForm.GetActorReference().SetAv("Aggression",1)
 Alias_HarkonBattleMagicForm.GetActorReference().StartCombat(Game.GetPlayer())
 
-if pDLC1PlayingVampireLine.GetValue() == 0
+if !pDLC1PlayingVampireLine.GetValue()
 
 	;Prevent vampires to replacing members
 	DLC1DialogueVampireBase.Stop()
@@ -472,7 +472,7 @@ Function Fragment_0()
 ;Dawnguard - Meet Isran outside of Castle Volkihar and have fun storming the castle
 SetObjectiveCompleted(20,1)
 SetObjectiveDisplayed(30,1)
-if pDLC1PlayingVampireLine.GetValue() == 0
+if !pDLC1PlayingVampireLine.GetValue()
 	
 	;Make sure the gate is open and make any changes to the inside of the castle
 	CastleController.SetGateOpen()

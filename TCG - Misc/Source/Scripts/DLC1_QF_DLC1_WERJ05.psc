@@ -2,9 +2,9 @@
 ;NEXT FRAGMENT INDEX 13
 Scriptname DLC1_QF_DLC1_WERJ05 Extends Quest Hidden
 
-;BEGIN ALIAS PROPERTY SceneMarker2
+;BEGIN ALIAS PROPERTY TRIGGER
 ;ALIAS PROPERTY TYPE ReferenceAlias
-ReferenceAlias Property Alias_SceneMarker2 Auto
+ReferenceAlias Property Alias_TRIGGER Auto
 ;END ALIAS PROPERTY
 
 ;BEGIN ALIAS PROPERTY SceneCenterMarker
@@ -12,29 +12,14 @@ ReferenceAlias Property Alias_SceneMarker2 Auto
 ReferenceAlias Property Alias_SceneCenterMarker Auto
 ;END ALIAS PROPERTY
 
-;BEGIN ALIAS PROPERTY Dawnguard
-;ALIAS PROPERTY TYPE ReferenceAlias
-ReferenceAlias Property Alias_Dawnguard Auto
-;END ALIAS PROPERTY
-
-;BEGIN ALIAS PROPERTY SceneMarker3
-;ALIAS PROPERTY TYPE ReferenceAlias
-ReferenceAlias Property Alias_SceneMarker3 Auto
+;BEGIN ALIAS PROPERTY myHoldImperial
+;ALIAS PROPERTY TYPE LocationAlias
+LocationAlias Property Alias_myHoldImperial Auto
 ;END ALIAS PROPERTY
 
 ;BEGIN ALIAS PROPERTY myHoldLocation
 ;ALIAS PROPERTY TYPE LocationAlias
 LocationAlias Property Alias_myHoldLocation Auto
-;END ALIAS PROPERTY
-
-;BEGIN ALIAS PROPERTY Trigger
-;ALIAS PROPERTY TYPE ReferenceAlias
-ReferenceAlias Property Alias_Trigger Auto
-;END ALIAS PROPERTY
-
-;BEGIN ALIAS PROPERTY SceneMarker1
-;ALIAS PROPERTY TYPE ReferenceAlias
-ReferenceAlias Property Alias_SceneMarker1 Auto
 ;END ALIAS PROPERTY
 
 ;BEGIN ALIAS PROPERTY myHoldContested
@@ -47,20 +32,43 @@ LocationAlias Property Alias_myHoldContested Auto
 ReferenceAlias Property Alias_Victim Auto
 ;END ALIAS PROPERTY
 
+;BEGIN ALIAS PROPERTY myHoldSons
+;ALIAS PROPERTY TYPE LocationAlias
+LocationAlias Property Alias_myHoldSons Auto
+;END ALIAS PROPERTY
+
+;BEGIN ALIAS PROPERTY Dawnguard
+;ALIAS PROPERTY TYPE ReferenceAlias
+ReferenceAlias Property Alias_Dawnguard Auto
+;END ALIAS PROPERTY
+
 ;BEGIN ALIAS PROPERTY PostEncounterSandboxRef
 ;ALIAS PROPERTY TYPE ReferenceAlias
 ReferenceAlias Property Alias_PostEncounterSandboxRef Auto
 ;END ALIAS PROPERTY
 
-;BEGIN ALIAS PROPERTY myHoldImperial
-;ALIAS PROPERTY TYPE LocationAlias
-LocationAlias Property Alias_myHoldImperial Auto
+;BEGIN ALIAS PROPERTY SceneMarker1
+;ALIAS PROPERTY TYPE ReferenceAlias
+ReferenceAlias Property Alias_SceneMarker1 Auto
 ;END ALIAS PROPERTY
 
-;BEGIN ALIAS PROPERTY myHoldSons
-;ALIAS PROPERTY TYPE LocationAlias
-LocationAlias Property Alias_myHoldSons Auto
+;BEGIN ALIAS PROPERTY SceneMarker3
+;ALIAS PROPERTY TYPE ReferenceAlias
+ReferenceAlias Property Alias_SceneMarker3 Auto
 ;END ALIAS PROPERTY
+
+;BEGIN ALIAS PROPERTY SceneMarker2
+;ALIAS PROPERTY TYPE ReferenceAlias
+ReferenceAlias Property Alias_SceneMarker2 Auto
+;END ALIAS PROPERTY
+
+;BEGIN FRAGMENT Fragment_0
+Function Fragment_0()
+;BEGIN CODE
+; debug.trace(self + "stage 0")
+;END CODE
+EndFunction
+;END FRAGMENT
 
 ;BEGIN FRAGMENT Fragment_2
 Function Fragment_2()
@@ -79,14 +87,6 @@ Alias_Victim.GetReference().DeleteWhenAble()
 EndFunction
 ;END FRAGMENT
 
-;BEGIN FRAGMENT Fragment_0
-Function Fragment_0()
-;BEGIN CODE
-; debug.trace(self + "stage 0")
-;END CODE
-EndFunction
-;END FRAGMENT
-
 ;BEGIN FRAGMENT Fragment_8
 Function Fragment_8()
 ;BEGIN CODE
@@ -97,7 +97,7 @@ Dawnguard.setActorValue( "Aggression", 2 ) ;USSEP 4.3.4 Bug #34500
 Victim.setActorValue( "Aggression", 2 ) ;USSEP 4.3.4 Bug #34500
 Dawnguard.startCombat(playerRef)
 Victim.startCombat(playerRef)
-CompleteQuest()
+CompleteAllObjectives()
 Stop()
 ;END CODE
 EndFunction

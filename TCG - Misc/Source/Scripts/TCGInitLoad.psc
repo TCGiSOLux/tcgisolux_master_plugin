@@ -99,12 +99,6 @@ Event OnPlayerLoadGame()
         endwhile
 	endif
 
-	if !Updating && !UpdatingDone
-	Updating = True
-	CrimeFactionsList.RemoveAddedForm(Game.GetFormFromFile(0x000007DF, "TCGiSOLux Master Plugin Interior.esm") as Faction)
-	UpdatingDone = True
-	endif
-
 	if (FDEAlvaSampleForm && !FDEAlvaInitialized)
 		;-----------------------------------------------------------------------------------------------------
 		; Initialize FDE Alva
